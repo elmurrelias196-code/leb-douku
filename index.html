@@ -52,13 +52,12 @@ main {
 h1, h2, p { margin-top: 0; }
 
 .title {
-  font-size: clamp(38px, 8vw, 68px);
+  font-size: clamp(36px, 8vw, 68px);
   line-height: 1;
   letter-spacing: -.055em;
 }
 
 p { line-height: 1.55; }
-
 .muted { color: var(--muted); }
 
 .pill {
@@ -81,7 +80,7 @@ button {
 }
 
 button:disabled {
-  opacity: .45;
+  opacity: .5;
   cursor: default;
 }
 
@@ -125,13 +124,10 @@ input, select { min-height: 48px; }
   color: #17213b;
 }
 
-.home-grid, .gamegrid {
-  display: grid;
-  gap: 16px;
-}
-
 .home-grid {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 22px;
 }
 
@@ -146,7 +142,13 @@ input, select { min-height: 48px; }
 
 .mode h2, .mode p { margin: 0; }
 
-#joinCode, #roomCode {
+.join-form {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+#joinCode, #guestCode, #roomCode {
   text-transform: uppercase;
   letter-spacing: .2em;
   font-weight: 850;
@@ -172,6 +174,7 @@ input, select { min-height: 48px; }
   color: var(--blue);
   font-weight: 700;
   margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
 .actions {
@@ -220,10 +223,14 @@ input, select { min-height: 48px; }
   text-transform: uppercase;
 }
 
-.stat b { font-size: clamp(16px, 4vw, 22px); }
+.stat b {
+  font-size: clamp(16px, 4vw, 22px);
+}
 
 .gamegrid {
+  display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(220px, .7fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -389,7 +396,7 @@ input, select { min-height: 48px; }
 
 <header class="brand">NINE BY NINE</header>
 
-<!-- HOME SCREEN -->
+<!-- MAIN MENU -->
 
 <section id="home" class="card">
 
@@ -414,7 +421,6 @@ input, select { min-height: 48px; }
 
     <article class="mode">
       <span class="pill">Single player</span>
-
       <h2>Play alone</h2>
 
       <label>
@@ -434,7 +440,6 @@ input, select { min-height: 48px; }
 
     <article class="mode">
       <span class="pill">Multiplayer</span>
-
       <h2>Play with friends</h2>
 
       <p class="muted">
@@ -473,6 +478,45 @@ input, select { min-height: 48px; }
   <p class="message" id="homeMessage" role="status"></p>
 </section>
 
+<!-- FRIENDS' JOIN-ONLY PAGE -->
+
+<section id="joinPage" class="card" hidden>
+
+  <span class="pill">Multiplayer</span>
+
+  <h1 class="title">Join the Sudoku race</h1>
+
+  <p class="muted">
+    Enter your name and the four-character room code
+    your friend sent you.
+  </p>
+
+  <form id="guestForm" class="join-form">
+
+    <label>
+      Your name
+      <input id="guestName" maxlength="20"
+             placeholder="Enter your name"
+             autocomplete="name" required>
+    </label>
+
+    <label>
+      Room code
+      <input id="guestCode" maxlength="4"
+             placeholder="A7K2"
+             autocomplete="off"
+             autocapitalize="characters" required>
+    </label>
+
+    <button class="btn" id="guestJoinBtn" type="submit">
+      Join game
+    </button>
+
+    <p class="message" id="guestMessage" role="status"></p>
+
+  </form>
+</section>
+
 <!-- WAITING ROOM -->
 
 <section id="lobby" class="card" hidden>
@@ -490,7 +534,7 @@ input, select { min-height: 48px; }
   </label>
 
   <p style="margin-top:14px">
-    <b>Game link</b><br>
+    <b>Invite link</b><br>
     <a id="gameLink" href="#"></a>
   </p>
 
@@ -514,6 +558,7 @@ input, select { min-height: 48px; }
   </label>
 
   <div class="actions">
+
     <button class="btn" id="startRace" hidden>
       Start race
     </button>
@@ -521,16 +566,18 @@ input, select { min-height: 48px; }
     <button class="btn ghost" id="leaveLobby">
       Leave room
     </button>
+
   </div>
 
   <p class="message" id="lobbyMessage" role="status"></p>
 </section>
 
-<!-- SUDOKU GAME -->
+<!-- GAME -->
 
 <section id="game" class="card" hidden>
 
   <div class="game-header">
+
     <div>
       <span class="pill" id="gameMode">Single player</span>
       <h1>Sudoku</h1>
@@ -539,9 +586,11 @@ input, select { min-height: 48px; }
     <button class="btn ghost" id="menuBtn">
       Menu
     </button>
+
   </div>
 
   <div class="stats">
+
     <div class="stat">
       <small>Level</small>
       <b id="levelStat">Medium</b>
@@ -561,11 +610,13 @@ input, select { min-height: 48px; }
       <small>Hints</small>
       <b id="hintStat">0</b>
     </div>
+
   </div>
 
   <p class="message" id="raceStatus" role="status"></p>
 
   <div class="gamegrid">
+
     <div>
       <div id="board" aria-label="Sudoku board"></div>
       <p id="status" role="status">Select an empty cell.</p>
@@ -574,10 +625,12 @@ input, select { min-height: 48px; }
     <aside class="side">
 
       <div class="tools">
+
         <button class="tool" id="undoBtn">Undo</button>
         <button class="tool" id="eraseBtn">Erase</button>
         <button class="tool" id="notesBtn">Notes off</button>
         <button class="tool" id="hintBtn">Hint</button>
+
       </div>
 
       <div id="pad"></div>
@@ -591,20 +644,23 @@ input, select { min-height: 48px; }
       </button>
 
       <p class="muted">
-        In multiplayer, pausing stops the game for everyone.
+        In multiplayer, everyone pauses together.
         Only the person who paused can resume.
       </p>
 
     </aside>
+
   </div>
 </section>
 
 </main>
 
-<!-- SHARED PAUSE SCREEN -->
+<!-- SHARED PAUSE -->
 
 <div class="veil" id="pauseScreen" hidden>
+
   <div class="dialog" role="dialog" aria-modal="true">
+
     <span class="pill">Paused</span>
 
     <h2 style="margin-top:14px">⏸ Game paused</h2>
@@ -618,13 +674,22 @@ input, select { min-height: 48px; }
     <p class="muted" id="waitResume" hidden>
       Waiting for the person who paused to resume.
     </p>
+
+    <button class="btn ghost" id="pauseMenuBtn"
+            style="margin-top:12px">
+      Leave game
+    </button>
+
   </div>
+
 </div>
 
-<!-- PAUSE REASON SCREEN -->
+<!-- PAUSE REASON -->
 
 <div class="veil" id="reasonScreen" hidden>
+
   <div class="dialog" role="dialog" aria-modal="true">
+
     <h2>Why are you pausing?</h2>
 
     <label>
@@ -637,25 +702,36 @@ input, select { min-height: 48px; }
     <p class="message" id="reasonError"></p>
 
     <div class="actions" style="justify-content:center">
+
       <button class="btn" id="confirmPause">
-        Pause for everyone
+        Confirm pause
       </button>
 
       <button class="btn ghost" id="cancelPause">
         Cancel
       </button>
+
     </div>
+
   </div>
 </div>
 
 <!-- WIN SCREEN -->
 
 <div class="veil" id="winScreen" hidden>
+
   <div class="dialog">
+
     <span class="pill">Puzzle complete</span>
+
     <h2>🎉 Well done!</h2>
+
     <p id="winText"></p>
-    <button class="btn" id="againBtn">Menu</button>
+
+    <button class="btn" id="againBtn">
+      Menu
+    </button>
+
   </div>
 </div>
 
@@ -719,7 +795,6 @@ let seconds = 0;
 let notesMode = false;
 let paused = false;
 let finished = false;
-
 let timer = null;
 
 /* MULTIPLAYER STATE */
@@ -729,11 +804,10 @@ let isHost = false;
 let roomCode = "";
 let myId = "";
 let myName = "";
-
 let hostConnection = null;
 
-let connections = new Map();
-let players = new Map();
+const connections = new Map();
+const players = new Map();
 
 let raceStarted = false;
 let winner = "";
@@ -742,36 +816,45 @@ let sessionId = 0;
 /* SHARED PAUSE STATE */
 
 let pauseOwner = "";
-let pauseReason = "";
 let pauseOwnerName = "";
+let pauseReason = "";
 
-/* SCREEN CONTROL */
+/* INVITE PAGE */
+
+const inviteMode =
+  new URLSearchParams(location.search).get("join") === "1";
+
+function gameUrl() {
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  return url.toString();
+}
+
+function invitePageUrl() {
+  const url = new URL(gameUrl());
+  url.searchParams.set("join", "1");
+  return url.toString();
+}
 
 function show(name) {
   screen = name;
 
-  for (const id of ["home", "lobby", "game"]) {
+  for (const id of ["home", "joinPage", "lobby", "game"]) {
     $(id).hidden = id !== name;
   }
 }
 
-function gameUrl() {
-  return location.origin + location.pathname;
+function homeScreen() {
+  show(inviteMode ? "joinPage" : "home");
 }
 
-function validName() {
-  myName = $("playerName").value
-    .trim()
-    .replace(/\s+/g, " ")
-    .slice(0, 20);
-
-  if (!myName) {
-    $("homeMessage").textContent = "Enter your name first.";
-    return false;
-  }
-
-  return true;
+function homeMessage(text) {
+  const id = inviteMode ? "guestMessage" : "homeMessage";
+  $(id).textContent = text;
 }
+
+/* SESSION CONTROL */
 
 function resetConnections() {
   sessionId++;
@@ -787,13 +870,14 @@ function resetConnections() {
   hostConnection = null;
   roomCode = "";
   myId = "";
+
   isHost = false;
   raceStarted = false;
   winner = "";
 
   pauseOwner = "";
-  pauseReason = "";
   pauseOwnerName = "";
+  pauseReason = "";
 }
 
 function goHome() {
@@ -807,8 +891,26 @@ function goHome() {
   $("reasonScreen").hidden = true;
   $("winScreen").hidden = true;
   $("homeMessage").textContent = "";
+  $("guestMessage").textContent = "";
 
-  show("home");
+  homeScreen();
+}
+
+function validName() {
+  const input = inviteMode
+    ? $("guestName")
+    : $("playerName");
+
+  myName = input.value.trim()
+    .replace(/\s+/g, " ")
+    .slice(0, 20);
+
+  if (!myName) {
+    homeMessage("Enter your name first.");
+    return false;
+  }
+
+  return true;
 }
 
 /* SUDOKU GENERATOR */
@@ -820,7 +922,6 @@ function shuffle(array) {
     const j = Math.floor(random() * (i + 1));
     [array[i], array[j]] = [array[j], array[i]];
   }
-
   return array;
 }
 
@@ -829,8 +930,10 @@ function seeded(seed) {
 
   return () => {
     x = (x + 0x6D2B79F5) | 0;
+
     let t = Math.imul(x ^ (x >>> 15), 1 | x);
     t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
@@ -848,6 +951,7 @@ function popcount(n) {
 
 function solve(grid, limit = 1, randomize = false) {
   const g = grid.slice();
+
   const rows = Array(9).fill(0);
   const cols = Array(9).fill(0);
   const boxes = Array(9).fill(0);
@@ -855,6 +959,7 @@ function solve(grid, limit = 1, randomize = false) {
   for (let i = 0; i < 81; i++) {
     if (g[i]) {
       const bit = 1 << g[i];
+
       rows[ROW[i]] |= bit;
       cols[COL[i]] |= bit;
       boxes[BOX[i]] |= bit;
@@ -937,9 +1042,11 @@ function generate(difficulty, seed = null) {
   if (seed !== null) random = seeded(seed);
 
   try {
-    const solved = solve(Array(81).fill(0), 1, true).first;
-    const grid = solved.slice();
+    const solved = solve(
+      Array(81).fill(0), 1, true
+    ).first;
 
+    const grid = solved.slice();
     let clues = 81;
 
     const positions = shuffle(
@@ -959,14 +1066,17 @@ function generate(difficulty, seed = null) {
       }
     }
 
-    return { puzzle: grid, solution: solved };
+    return {
+      puzzle: grid,
+      solution: solved
+    };
 
   } finally {
     random = oldRandom;
   }
 }
 
-/* ROOM CODE */
+/* ROOM MANAGEMENT */
 
 function makeRoomCode() {
   const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -999,8 +1109,8 @@ function roster() {
 }
 
 function renderPlayers() {
-  const ul = $("playerList");
-  ul.textContent = "";
+  const list = $("playerList");
+  list.textContent = "";
 
   for (const player of roster()) {
     const li = document.createElement("li");
@@ -1008,7 +1118,7 @@ function renderPlayers() {
     li.textContent = player.name +
       (player.id === roomCode ? " (host)" : "");
 
-    ul.appendChild(li);
+    list.appendChild(li);
   }
 }
 
@@ -1016,15 +1126,15 @@ function openLobby() {
   show("lobby");
 
   $("roomCode").value = roomCode;
-  $("gameLink").href = gameUrl();
-  $("gameLink").textContent = gameUrl();
+  $("gameLink").href = invitePageUrl();
+  $("gameLink").textContent = invitePageUrl();
 
   $("readyMessage").hidden = !isHost;
   $("startRace").hidden = !isHost;
   $("lobbySettings").hidden = !isHost;
 
   $("lobbyMessage").textContent = isHost
-    ? "Share your code with friends."
+    ? "Share your code and invite with friends."
     : "Joined! Wait for the host to start.";
 
   renderPlayers();
@@ -1036,21 +1146,19 @@ function hostGame() {
   if (!validName()) return;
 
   resetConnections();
-
   isHost = true;
 
   const currentSession = sessionId;
   let attempts = 0;
 
-  $("homeMessage").textContent = "Creating room…";
+  homeMessage("Creating room…");
 
   function createRoom() {
     if (currentSession !== sessionId) return;
 
     if (++attempts > 12) {
       resetConnections();
-      $("homeMessage").textContent =
-        "Could not create a room. Try again.";
+      homeMessage("Could not create room. Try again.");
       return;
     }
 
@@ -1060,8 +1168,7 @@ function hostGame() {
       peer = new Peer(roomCode);
     } catch {
       resetConnections();
-      $("homeMessage").textContent =
-        "Multiplayer could not load.";
+      homeMessage("Multiplayer could not load.");
       return;
     }
 
@@ -1076,7 +1183,7 @@ function hostGame() {
       players.set(myId, { name: myName });
 
       $("lobbyLevel").value = $("hostLevel").value;
-      $("homeMessage").textContent = "";
+      homeMessage("");
 
       openLobby();
     });
@@ -1101,11 +1208,8 @@ function hostGame() {
 
       if (!myId) {
         resetConnections();
-        $("homeMessage").textContent =
-          "Could not create room. Try again.";
+        homeMessage("Could not create room. Try again.");
       } else {
-        $("raceStatus").textContent =
-          "Room connection interrupted.";
         $("lobbyMessage").textContent =
           "Room connection interrupted.";
       }
@@ -1115,10 +1219,13 @@ function hostGame() {
   createRoom();
 }
 
-/* ACCEPT PLAYERS AND SHARED PAUSE REQUESTS */
+/* HANDLE PLAYERS */
 
 function acceptPlayer(connection) {
+  const currentSession = sessionId;
+
   connection.on("data", data => {
+    if (currentSession !== sessionId) return;
     if (!data || typeof data !== "object") return;
 
     if (data.type === "join") {
@@ -1135,6 +1242,7 @@ function acceptPlayer(connection) {
         .slice(0, 20);
 
       connections.set(connection.peer, connection);
+
       players.set(connection.peer, {
         name: name || "Player"
       });
@@ -1151,8 +1259,6 @@ function acceptPlayer(connection) {
 
     if (!players.has(connection.peer)) return;
 
-    /* A PLAYER REQUESTS PAUSE */
-
     if (
       data.type === "pause-request" &&
       raceStarted &&
@@ -1168,12 +1274,9 @@ function acceptPlayer(connection) {
       const name = players.get(connection.peer).name;
 
       applyPause(connection.peer, name, reason);
-
       broadcastPause();
       return;
     }
-
-    /* ONLY THE PAUSE OWNER CAN RESUME */
 
     if (
       data.type === "resume-request" &&
@@ -1185,15 +1288,16 @@ function acceptPlayer(connection) {
       return;
     }
 
-    if (
-      data.type === "finish" &&
-      raceStarted
-    ) {
+    if (data.type === "finish" && raceStarted) {
       if (!winner) winner = connection.peer;
 
       const name = players.get(winner)?.name || "Player";
 
-      sendAll({ type: "winner", winner, name });
+      sendAll({
+        type: "winner",
+        winner,
+        name
+      });
 
       $("raceStatus").textContent =
         name + " won the race!";
@@ -1201,13 +1305,19 @@ function acceptPlayer(connection) {
   });
 
   connection.on("close", () => {
+    if (currentSession !== sessionId) return;
+
     connections.delete(connection.peer);
-    players.delete(connection.peer);
 
     if (paused && pauseOwner === connection.peer) {
+      applyPause("", "", "");
+      broadcastPause();
+
       $("raceStatus").textContent =
-        "The player who paused left. Return to the menu to restart.";
+        "The player who paused left. Game resumed.";
     }
+
+    players.delete(connection.peer);
 
     if (!raceStarted) {
       renderPlayers();
@@ -1226,13 +1336,12 @@ function acceptPlayer(connection) {
 function joinGame() {
   if (!validName()) return;
 
-  const code = $("joinCode").value
-    .trim()
-    .toUpperCase();
+  const code = (
+    inviteMode ? $("guestCode") : $("joinCode")
+  ).value.trim().toUpperCase();
 
   if (!/^[A-Z0-9]{4}$/.test(code)) {
-    $("homeMessage").textContent =
-      "Enter a four-character room code.";
+    homeMessage("Enter a four-character room code.");
     return;
   }
 
@@ -1241,12 +1350,12 @@ function joinGame() {
   roomCode = code;
   const currentSession = sessionId;
 
-  $("homeMessage").textContent = "Joining room " + code + "…";
+  homeMessage("Joining room " + code + "…");
 
   try {
     peer = new Peer();
   } catch {
-    $("homeMessage").textContent = "Multiplayer could not load.";
+    homeMessage("Multiplayer could not load.");
     return;
   }
 
@@ -1260,29 +1369,33 @@ function joinGame() {
     });
 
     hostConnection.on("open", () => {
+      if (currentSession !== sessionId) return;
+
       hostConnection.send({
         type: "join",
         name: myName
       });
     });
 
-    hostConnection.on("data", receiveMessage);
+    hostConnection.on("data", data => {
+      if (currentSession !== sessionId) return;
+      receiveMessage(data);
+    });
 
     hostConnection.on("close", () => {
       if (currentSession !== sessionId) return;
 
       goHome();
-      $("homeMessage").textContent = "The host left the room.";
+      homeMessage("The host left the room.");
     });
 
     hostConnection.on("error", () => {
       if (currentSession !== sessionId) return;
 
       resetConnections();
-      show("home");
+      homeScreen();
 
-      $("homeMessage").textContent =
-        "Could not join. Check the room code.";
+      homeMessage("Could not join. Check the room code.");
     });
   });
 
@@ -1290,27 +1403,30 @@ function joinGame() {
     if (currentSession !== sessionId) return;
 
     resetConnections();
-    show("home");
+    homeScreen();
 
-    $("homeMessage").textContent =
+    homeMessage(
       error.type === "peer-unavailable"
-        ? "Room not found. Ask for a new code."
-        : "Could not join the room. Try again.";
+        ? "Room not found. Ask your friend for a new code."
+        : "Could not join the room. Try again."
+    );
   });
 }
 
-/* RECEIVE MULTIPLAYER EVENTS */
+/* RECEIVE EVENTS */
 
 function receiveMessage(data) {
   if (!data || typeof data !== "object") return;
 
   if (data.type === "roster" && Array.isArray(data.players)) {
-    players = new Map(
-      data.players.map(p => [p.id, { name: p.name }])
-    );
+    players.clear();
+
+    for (const p of data.players) {
+      players.set(p.id, { name: p.name });
+    }
 
     roomCode = data.code;
-    $("homeMessage").textContent = "";
+    homeMessage("");
 
     openLobby();
     return;
@@ -1332,7 +1448,6 @@ function receiveMessage(data) {
       String(data.name || ""),
       String(data.reason || "")
     );
-
     return;
   }
 
@@ -1341,7 +1456,6 @@ function receiveMessage(data) {
 
     $("raceStatus").textContent =
       String(data.name) + " won the race!";
-
     return;
   }
 
@@ -1349,19 +1463,18 @@ function receiveMessage(data) {
     const text = String(data.message || "Could not join.");
 
     resetConnections();
-    show("home");
-
-    $("homeMessage").textContent = text;
+    homeScreen();
+    homeMessage(text);
   }
 }
+
+/* START RACE */
 
 function startRace() {
   if (!isHost || raceStarted) return;
 
   const selectedLevel = $("lobbyLevel").value;
-
-  const seed =
-    Math.floor(Math.random() * 2000000000) + 1;
+  const seed = Math.floor(Math.random() * 2000000000) + 1;
 
   raceStarted = true;
 
@@ -1378,8 +1491,8 @@ function startRace() {
 
 async function copyInvite() {
   const invitation =
-    "Join my Nine by Nine Sudoku game!\n\n" +
-    "Game link: " + gameUrl() + "\n" +
+    "Join my Nine by Nine Sudoku race!\n\n" +
+    "Game link: " + invitePageUrl() + "\n" +
     "Room code: " + roomCode + "\n\n" +
     "Open the link, enter the code and tap Join game.";
 
@@ -1387,14 +1500,13 @@ async function copyInvite() {
     await navigator.clipboard.writeText(invitation);
 
     $("lobbyMessage").textContent =
-      "✅ Game link and room code copied!";
+      "✅ Code and invite copied!";
 
   } catch {
     $("lobbyMessage").textContent =
       "Copy this invitation manually.";
 
     const field = document.createElement("textarea");
-
     field.value = invitation;
     field.readOnly = true;
     field.rows = 7;
@@ -1412,6 +1524,7 @@ function applyPause(owner, name, reason) {
   pauseOwner = owner;
   pauseOwnerName = name;
   pauseReason = reason;
+
   paused = Boolean(owner);
 
   $("pauseScreen").hidden = !paused;
@@ -1421,19 +1534,18 @@ function applyPause(owner, name, reason) {
     $("pauseReasonText").textContent =
       name + " paused the game. Reason: " + reason;
 
-    const canResume = mode === "solo" || pauseOwner === myId;
+    const canResume =
+      mode === "solo" || pauseOwner === myId;
 
     $("resumeBtn").hidden = !canResume;
     $("waitResume").hidden = canResume;
 
-    $("raceStatus").textContent = mode === "multi"
-      ? "Game paused for everyone."
-      : "";
+    $("raceStatus").textContent =
+      mode === "multi" ? "Game paused for everyone." : "";
 
   } else {
-    $("raceStatus").textContent = mode === "multi"
-      ? "Race resumed!"
-      : "";
+    $("raceStatus").textContent =
+      mode === "multi" ? "Race resumed!" : "";
   }
 }
 
@@ -1517,7 +1629,9 @@ function resumeGame() {
   }
 
   if (hostConnection && hostConnection.open) {
-    hostConnection.send({ type: "resume-request" });
+    hostConnection.send({
+      type: "resume-request"
+    });
   }
 }
 
@@ -1564,8 +1678,8 @@ function startGame(difficulty, gameMode, seed = null) {
   finished = false;
 
   pauseOwner = "";
-  pauseReason = "";
   pauseOwnerName = "";
+  pauseReason = "";
 
   $("pauseScreen").hidden = true;
   $("reasonScreen").hidden = true;
@@ -1634,7 +1748,10 @@ function drawBoard() {
 
       for (let d = 1; d <= 9; d++) {
         const item = document.createElement("span");
-        item.textContent = notes[i] & (1 << d) ? d : "";
+
+        item.textContent =
+          notes[i] & (1 << d) ? d : "";
+
         container.appendChild(item);
       }
 
@@ -1863,12 +1980,19 @@ $("soloBtn").onclick = () => {
 
 $("hostBtn").onclick = hostGame;
 $("joinBtn").onclick = joinGame;
+
+$("guestForm").addEventListener("submit", event => {
+  event.preventDefault();
+  joinGame();
+});
+
 $("startRace").onclick = startRace;
 $("copyInvite").onclick = copyInvite;
 
 $("leaveLobby").onclick = goHome;
 $("menuBtn").onclick = goHome;
 $("againBtn").onclick = goHome;
+$("pauseMenuBtn").onclick = goHome;
 
 $("undoBtn").onclick = undo;
 $("eraseBtn").onclick = erase;
@@ -1891,14 +2015,16 @@ $("newBtn").onclick = () => {
   }
 };
 
-/* ROOM CODE INPUT */
+/* ROOM CODE INPUTS */
 
-$("joinCode").addEventListener("input", event => {
-  event.target.value = event.target.value
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "")
-    .slice(0, 4);
-});
+for (const id of ["joinCode", "guestCode"]) {
+  $(id).addEventListener("input", event => {
+    event.target.value = event.target.value
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 4);
+  });
+}
 
 /* KEYBOARD CONTROLS */
 
@@ -1946,6 +2072,7 @@ document.addEventListener("keydown", event => {
 
     if (selected < 0) {
       selected = 40;
+
     } else {
       let r = ROW[selected];
       let c = COL[selected];
@@ -1962,7 +2089,12 @@ document.addEventListener("keydown", event => {
   }
 });
 
+/* OPEN THE CORRECT PAGE */
+
+homeScreen();
+
 })();
 </script>
+
 </body>
 </html>
