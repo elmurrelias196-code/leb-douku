@@ -1,134 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine by Nine</title>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: system-ui, sans-serif;
   color: #17213b;
-  background: #f2f4fb;
   --blue: #315de8;
   --line: #dce2ef;
   --muted: #66718c;
 }
 
-* { box-sizing: border-box; }
-
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 22px;
+  padding: 18px;
   background:
-    radial-gradient(ellipse at 5% 0%, #dfe7ff, transparent 38%),
-    radial-gradient(ellipse at 100% 100%, #f7e3f0, transparent 35%),
+    radial-gradient(ellipse at top left, #dfe7ff, transparent 45%),
+    radial-gradient(ellipse at bottom right, #f7e3f0, transparent 40%),
     #f2f4fb;
 }
-
-button, input, select { font: inherit; }
-button { cursor: pointer; }
 
 main {
   max-width: 1040px;
   margin: auto;
 }
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.brand {
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  color: var(--blue);
   margin-bottom: 20px;
 }
 
-.brand {
-  font-weight: 850;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
-
-.brand span { color: #17213b; }
-
 .card {
-  background: #fff;
+  background: white;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: clamp(18px, 4vw, 28px);
-  box-shadow: 0 16px 42px #17213b12;
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  box-shadow: 0 15px 40px #17213b12;
 }
 
-h1, h2, p { margin-top: 0; }
+h1, h2, p {
+  margin-top: 0;
+}
 
 .title {
   font-size: clamp(38px, 8vw, 68px);
-  line-height: .96;
+  line-height: 1;
   letter-spacing: -.055em;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
-.lede {
-  max-width: 58ch;
-  color: var(--muted);
+p {
   line-height: 1.55;
 }
 
-.grid2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 22px;
-}
-
-.mode {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-}
-
-.mode h2 {
-  margin: 0;
-  font-size: 24px;
-  letter-spacing: -.03em;
-}
-
-.mode p {
-  margin: 0;
+.muted {
   color: var(--muted);
-  line-height: 1.5;
+}
+
+.pill {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #e4eaff;
+  color: #2447bb;
+  font-weight: 750;
+  font-size: 13px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
 label {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 750;
+  font-weight: 700;
+  font-size: 14px;
 }
 
 input, select {
-  height: 48px;
   width: 100%;
+  height: 48px;
+  padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fafbff;
   color: #17213b;
-  padding: 0 13px;
-}
-
-input:focus, select:focus {
-  outline: 3px solid #315de833;
-  border-color: var(--blue);
 }
 
 .btn {
-  min-height: 46px;
-  padding: 0 17px;
   border: 0;
   border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 18px;
   background: var(--blue);
   color: white;
   font-weight: 750;
@@ -140,9 +128,29 @@ input:focus, select:focus {
 }
 
 .btn.ghost {
-  background: transparent;
+  background: white;
   border: 1px solid var(--line);
   color: #17213b;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.mode {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.mode h2, .mode p {
+  margin: 0;
 }
 
 .row {
@@ -152,127 +160,86 @@ input:focus, select:focus {
   align-items: end;
 }
 
-.pill {
-  display: inline-block;
-  border-radius: 99px;
-  padding: 7px 12px;
-  background: #e4eaff;
+#joinCode, #roomCode {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-weight: 850;
+}
+
+#roomCode {
+  width: auto;
+  font-size: 32px;
   color: #2447bb;
-  font-size: 13px;
-  font-weight: 750;
 }
 
-.note {
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.message {
-  min-height: 22px;
-  color: var(--blue);
-  font-weight: 700;
-  margin: 8px 0 0;
-}
-
-/* NEW ROOM READY MESSAGE */
 .room-ready {
-  display: inline-block;
   background: #dcfce7;
   color: #166534;
   border: 1px solid #86efac;
-  border-radius: 12px;
   padding: 10px 14px;
+  border-radius: 12px;
   font-weight: 750;
-  margin: 8px 0;
 }
 
-#inviteLink {
-  display: block;
-  overflow-wrap: anywhere;
+.message {
   color: var(--blue);
-  margin: 7px 0;
-}
-
-.room-code {
-  padding: 7px 11px;
-  border-radius: 9px;
-  background: #e4eaff;
-  color: #2447bb;
-  font-weight: 850;
-  letter-spacing: .06em;
-  overflow-wrap: anywhere;
-}
-
-.lobbyhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-#playerList {
-  padding-left: 22px;
-  line-height: 1.8;
+  font-weight: 700;
+  min-height: 24px;
+  margin: 12px 0 0;
 }
 
 .actions {
   display: flex;
-  gap: 9px;
   flex-wrap: wrap;
-  margin-top: 15px;
+  gap: 10px;
+  margin: 14px 0;
 }
 
-#gameHead {
+#playerList {
+  line-height: 1.8;
+}
+
+.game-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
   margin-bottom: 16px;
 }
 
-#gameHead h1 {
-  font-size: clamp(26px, 5vw, 38px);
-  letter-spacing: -.04em;
-  margin: 7px 0 0;
+.game-header h1 {
+  margin: 8px 0 0;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .stat {
-  background: #f7f8fd;
+  background: #f5f7ff;
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 10px 13px;
-  min-width: 0;
+  border-radius: 12px;
+  padding: 10px;
 }
 
 .stat small {
   display: block;
   color: var(--muted);
+  font-size: 11px;
   font-weight: 750;
   text-transform: uppercase;
-  letter-spacing: .07em;
-  font-size: 10px;
 }
 
 .stat b {
-  display: block;
-  font-size: 20px;
-  margin-top: 2px;
-  overflow-wrap: anywhere;
+  font-size: clamp(16px, 4vw, 22px);
 }
 
 .gamegrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, .7fr);
   gap: 20px;
   align-items: start;
 }
@@ -280,11 +247,11 @@ input:focus, select:focus {
 #board {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
   aspect-ratio: 1;
-  border: 3px solid #26314e;
-  border-radius: 14px;
+  border: 2px solid #26314e;
+  border-radius: 10px;
   overflow: hidden;
-  background: white;
 }
 
 .cell {
@@ -296,74 +263,65 @@ input:focus, select:focus {
   border: 0;
   border-right: 1px solid #d6dbea;
   border-bottom: 1px solid #d6dbea;
-  border-radius: 0;
+  padding: 0;
   background: white;
   color: var(--blue);
-  font-size: clamp(18px, 4.5vw, 36px);
+  font-size: clamp(16px, 4vw, 34px);
   font-weight: 650;
-  padding: 0;
 }
 
-.cell:nth-child(3n) {
+.cell.box-right {
   border-right: 2px solid #73809e;
 }
 
-.cell:nth-child(n+19):nth-child(-n+27),
-.cell:nth-child(n+46):nth-child(-n+54) {
+.cell.box-bottom {
   border-bottom: 2px solid #73809e;
 }
 
-.cell:nth-child(9n) { border-right: 0; }
-.cell:nth-child(n+73) { border-bottom: 0; }
-
 .cell.given {
-  font-weight: 850;
+  background: #f0f3fa;
   color: #17213b;
-  background: #f4f6fa;
+  font-weight: 850;
 }
 
-.cell.peer { background: #f1f4ff; }
-.cell.same { background: #e5ebff; }
+.cell.related {
+  background: #f0f4ff;
+}
 
 .cell.selected {
   background: #d7e1ff;
-  box-shadow: inset 0 0 0 3px var(--blue);
-  z-index: 1;
+  box-shadow: inset 0 0 0 2px var(--blue);
 }
 
-.cell.bad {
+.cell.wrong {
+  color: #bb2444;
   background: #ffe5eb;
-  color: #c52d49;
 }
 
-.cell .notes {
+.notes {
   position: absolute;
-  inset: 2px;
+  inset: 1px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  font-size: clamp(7px, 1.8vw, 12px);
-  line-height: 1;
-  color: #78829a;
+  font-size: clamp(6px, 1.6vw, 12px);
+  color: var(--muted);
 }
 
-.cell .notes i {
-  font-style: normal;
+.notes span {
   display: grid;
   place-items: center;
 }
 
-.board.paused .cell > * { visibility: hidden; }
-
 .side {
   display: grid;
-  gap: 13px;
+  gap: 12px;
 }
 
 .tools {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
 .tool {
@@ -372,62 +330,34 @@ input:focus, select:focus {
   border-radius: 10px;
   background: white;
   color: #17213b;
-  font-size: 12px;
-  font-weight: 750;
-  padding: 4px;
+  font-weight: 700;
 }
 
-.tool[aria-pressed=true] {
+.tool.active {
   background: var(--blue);
   color: white;
-  border-color: var(--blue);
 }
-
-.tool:disabled { opacity: .45; }
 
 #pad {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
 .key {
-  height: 58px;
+  min-height: 55px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: white;
+  background: #f7f8ff;
   color: #17213b;
   font-size: 24px;
   font-weight: 800;
 }
 
-.key small {
-  display: block;
-  font-size: 10px;
+#status {
   color: var(--muted);
-  font-weight: 600;
-}
-
-.gameactions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.gameactions .btn { flex: 1; }
-
-#statusLine {
-  min-height: 22px;
-  color: var(--muted);
-  font-size: 13px;
-  margin: 8px 0 0;
-}
-
-#raceLine {
-  color: #2447bb;
-  font-weight: 750;
-  min-height: 20px;
-  margin: 0;
+  font-size: 14px;
+  margin-top: 10px;
 }
 
 .veil {
@@ -438,77 +368,64 @@ input:focus, select:focus {
   place-items: center;
   padding: 20px;
   background: #10172db8;
-  backdrop-filter: blur(5px);
 }
 
 .dialog {
-  width: min(440px, 100%);
+  width: min(400px, 100%);
   background: white;
   border-radius: 22px;
-  padding: 26px;
+  padding: 28px;
   text-align: center;
-  box-shadow: 0 24px 70px #0004;
 }
 
-.dialog h2 {
-  font-size: 38px;
-  letter-spacing: -.04em;
-  margin: 10px 0;
+[hidden] {
+  display: none !important;
 }
-
-.dialog p { color: var(--muted); }
-
-.dialog .actions {
-  justify-content: center;
-}
-
-[hidden] { display: none !important; }
 
 @media (max-width: 760px) {
-  body { padding: 15px; }
+  body {
+    padding: 10px;
+  }
 
-  .grid2, .gamegrid {
+  .home-grid, .gamegrid {
     grid-template-columns: 1fr;
   }
 
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .card {
+    padding: 15px;
+  }
+
+  .tools {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-@media (max-width: 430px) {
-  .row { grid-template-columns: 1fr; }
-  .tools { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+@media (max-width: 400px) {
+  .row {
+    grid-template-columns: 1fr;
   }
 }
 </style>
 </head>
 
 <body>
-
 <main>
 
-<header class="top">
-  <div class="brand">Nine <span>by Nine</span></div>
-  <button class="btn ghost" id="menuBtn" hidden>Menu</button>
-</header>
+<header class="brand">NINE BY NINE</header>
+
+<!-- HOME -->
 
 <section id="home" class="card">
 
-  <h1 class="title" id="homeTitle">
+  <span class="pill">Sudoku</span>
+
+  <h1 class="title">
     A little logic.<br>
     A lot of satisfaction.
   </h1>
 
-  <p class="lede" id="homeIntro">
-    Fill each row, column, and 3×3 box with digits 1 to 9.
-    Play solo or invite friends to race on the same puzzle.
+  <p class="muted">
+    Play Sudoku alone or race your friends.
   </p>
 
   <label style="max-width:360px">
@@ -516,26 +433,19 @@ input:focus, select:focus {
     <input
       id="playerName"
       maxlength="20"
-      placeholder="Type your name"
-      autocomplete="name"
+      placeholder="Enter your name"
     >
   </label>
 
-  <div class="grid2">
+  <div class="home-grid">
 
-    <article class="card mode" id="soloCard">
-      <span class="pill">Solo play</span>
-
-      <h2>Play by yourself</h2>
-
-      <p>
-        Choose a level, then use notes, hints, undo,
-        and pause as you solve.
-      </p>
+    <article class="mode">
+      <span class="pill">Single player</span>
+      <h2>Play alone</h2>
 
       <label>
         Difficulty
-        <select id="singleLevel">
+        <select id="soloLevel">
           <option value="easy">Easy</option>
           <option value="medium" selected>Medium</option>
           <option value="hard">Hard</option>
@@ -543,45 +453,22 @@ input:focus, select:focus {
         </select>
       </label>
 
-      <button class="btn" id="singleBtn">
+      <button class="btn" id="soloBtn">
         Start solo game
       </button>
     </article>
 
-    <article class="card mode">
+    <article class="mode">
+      <span class="pill">Multiplayer</span>
 
-      <span class="pill">Multiplayer race</span>
+      <h2>Play with friends</h2>
 
-      <h2>Invite your friends</h2>
-
-      <p id="joinHelp">
-        The host chooses the level. Everyone gets the same
-        puzzle, and the first to solve it wins.
+      <p class="muted">
+        Create a room and share your four-character code.
       </p>
 
-      <button class="btn" id="hostBtn">
-        Host a game
-      </button>
-
-      <div class="row">
-
-        <label>
-          Room code
-          <input
-            id="joinCode"
-            placeholder="Paste host code"
-            autocomplete="off"
-          >
-        </label>
-
-        <button class="btn secondary" id="joinBtn">
-          Join game
-        </button>
-
-      </div>
-
-      <label id="hostLevelWrap">
-        Host difficulty
+      <label>
+        Difficulty
         <select id="hostLevel">
           <option value="easy">Easy</option>
           <option value="medium" selected>Medium</option>
@@ -590,20 +477,29 @@ input:focus, select:focus {
         </select>
       </label>
 
+      <button class="btn" id="hostBtn">
+        Host a game
+      </button>
+
+      <label>
+        Room code
+        <input
+          id="joinCode"
+          maxlength="4"
+          placeholder="A7K2"
+          autocomplete="off"
+          autocapitalize="characters"
+        >
+      </label>
+
+      <button class="btn secondary" id="joinBtn">
+        Join game
+      </button>
     </article>
 
   </div>
 
-  <p
-    class="message"
-    id="homeMessage"
-    aria-live="polite"
-  ></p>
-
-  <p class="note">
-    Friends need a public link to open the page.
-    A localhost address only works on your computer.
-  </p>
+  <p class="message" id="homeMessage" role="status"></p>
 
 </section>
 
@@ -611,189 +507,141 @@ input:focus, select:focus {
 
 <section id="lobby" class="card" hidden>
 
-  <div class="lobbyhead">
+  <span class="pill">Multiplayer lobby</span>
 
-    <div>
-      <span class="pill">Waiting room</span>
+  <h1 style="margin-top:12px">Waiting room</h1>
 
-      <h2 style="margin:12px 0 5px">
-        Get ready to race
-      </h2>
-
-      <p id="lobbyText"></p>
-    </div>
-
-    <span
-      class="room-code"
-      id="roomCodeDisplay"
-    ></span>
-
-  </div>
-
-  <!-- GREEN ROOM READY INDICATOR -->
-
-  <p
-    id="roomReady"
-    class="room-ready"
-    role="status"
-    hidden
-  >
+  <p class="room-ready" id="readyMessage" hidden>
     🟢 Room ready — invite your friends
   </p>
 
-  <div id="hostSettings" hidden>
-
-    <label style="max-width:280px">
-      Puzzle difficulty
-
-      <select id="lobbyLevel">
-        <option value="easy">Easy</option>
-        <option value="medium" selected>Medium</option>
-        <option value="hard">Hard</option>
-        <option value="expert">Extra hard</option>
-      </select>
-
-    </label>
-
-  </div>
-
-  <p>
-    <b>Invite link</b>
-    <a id="inviteLink" href="#"></a>
+  <p class="muted">
+    Share the game link and room code with your friends.
   </p>
 
-  <button class="btn secondary" id="copyInvite">
-    Copy invite link
-  </button>
+  <label>
+    Your room code
+    <input id="roomCode" readonly>
+  </label>
 
-  <h3>Players</h3>
+  <p style="margin-top:14px">
+    <b>Game link</b>
+    <br>
+    <a id="gameLink" href="#"></a>
+  </p>
+
+  <div class="actions">
+    <button class="btn secondary" id="copyCode">
+      Copy code
+    </button>
+
+    <button class="btn secondary" id="copyInvite">
+      Copy invite
+    </button>
+  </div>
+
+  <h2>Players</h2>
 
   <ul id="playerList"></ul>
 
-  <div class="actions">
+  <label id="lobbySettings" hidden>
+    Difficulty
+    <select id="lobbyLevel">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+      <option value="expert">Extra hard</option>
+    </select>
+  </label>
 
+  <div class="actions">
     <button class="btn" id="startRace" hidden>
       Start race
     </button>
 
     <button class="btn ghost" id="leaveLobby">
-      Leave game
+      Leave room
     </button>
-
   </div>
 
-  <p
-    class="message"
-    id="lobbyMessage"
-    aria-live="polite"
-  ></p>
+  <p class="message" id="lobbyMessage" role="status"></p>
 
 </section>
 
-<!-- SUDOKU GAME -->
+<!-- GAME -->
 
 <section id="game" class="card" hidden>
 
-  <div id="gameHead">
-
+  <div class="game-header">
     <div>
-      <span class="pill" id="gameMode">
-        Solo player
-      </span>
-
-      <h1 id="gameTitle">Sudoku</h1>
+      <span class="pill" id="gameMode">Single player</span>
+      <h1>Sudoku</h1>
     </div>
 
-    <button class="btn ghost" id="quitGame">
+    <button class="btn ghost" id="menuBtn">
       Menu
     </button>
-
   </div>
 
   <div class="stats">
 
     <div class="stat">
       <small>Level</small>
-      <b id="statLevel"></b>
+      <b id="levelStat">Medium</b>
     </div>
 
     <div class="stat">
       <small>Time</small>
-      <b id="time">00:00</b>
+      <b id="timeStat">00:00</b>
     </div>
 
     <div class="stat">
       <small>Mistakes</small>
-      <b id="mistakes">0</b>
+      <b id="mistakeStat">0</b>
     </div>
 
     <div class="stat">
       <small>Hints</small>
-      <b id="hints">0</b>
-    </div>
-
-    <div class="stat" style="grid-column:1/-1">
-      <small>Race</small>
-      <b id="raceLine"></b>
+      <b id="hintStat">0</b>
     </div>
 
   </div>
 
+  <p class="message" id="raceStatus"></p>
+
   <div class="gamegrid">
 
     <div>
-
       <div id="board" aria-label="Sudoku board"></div>
 
-      <p id="statusLine" aria-live="polite">
+      <p id="status" role="status">
         Select an empty cell.
       </p>
-
     </div>
 
     <aside class="side">
 
       <div class="tools">
-
-        <button class="tool" id="undoBtn">
-          Undo
-        </button>
-
-        <button class="tool" id="eraseBtn">
-          Erase
-        </button>
-
-        <button
-          class="tool"
-          id="notesBtn"
-          aria-pressed="false"
-        >
-          Notes off
-        </button>
-
-        <button class="tool" id="hintBtn">
-          Hint
-        </button>
-
+        <button class="tool" id="undoBtn">Undo</button>
+        <button class="tool" id="eraseBtn">Erase</button>
+        <button class="tool" id="notesBtn">Notes off</button>
+        <button class="tool" id="hintBtn">Hint</button>
       </div>
 
       <div id="pad"></div>
 
-      <div class="gameactions">
+      <button class="btn secondary" id="pauseBtn">
+        Pause
+      </button>
 
-        <button class="btn secondary" id="pauseBtn">
-          Pause
-        </button>
+      <button class="btn ghost" id="newBtn">
+        New puzzle
+      </button>
 
-        <button class="btn ghost" id="newPuzzleBtn">
-          New puzzle
-        </button>
-
-      </div>
-
-      <p class="note">
-        Keys: 1–9 enter · arrows move · N notes ·
-        Backspace erase · U undo · P pause.
+      <p class="muted">
+        Keyboard controls: 1–9 to enter numbers,
+        arrows to move, N for notes, U to undo,
+        P to pause.
       </p>
 
     </aside>
@@ -804,52 +652,27 @@ input:focus, select:focus {
 
 </main>
 
-<!-- PAUSE SCREEN -->
+<!-- PAUSE -->
 
-<div class="veil" id="pauseVeil" hidden>
-
+<div class="veil" id="pauseScreen" hidden>
   <div class="dialog">
-
     <h2>Paused</h2>
-
-    <p>Your clock is stopped.</p>
-
-    <button class="btn" id="resumeBtn">
-      Resume
-    </button>
-
+    <button class="btn" id="resumeBtn">Resume</button>
   </div>
-
 </div>
 
-<!-- WIN SCREEN -->
+<!-- WIN -->
 
-<div class="veil" id="winVeil" hidden>
-
+<div class="veil" id="winScreen" hidden>
   <div class="dialog">
+    <span class="pill">Puzzle complete</span>
 
-    <span class="pill" id="winPill">
-      Puzzle complete
-    </span>
-
-    <h2 id="winTitle">Solved!</h2>
+    <h2>🎉 Well done!</h2>
 
     <p id="winText"></p>
 
-    <div class="actions">
-
-      <button class="btn secondary" id="winMenuBtn">
-        Menu
-      </button>
-
-      <button class="btn" id="playAgainBtn">
-        Play again
-      </button>
-
-    </div>
-
+    <button class="btn" id="againBtn">Menu</button>
   </div>
-
 </div>
 
 <script>
@@ -859,81 +682,60 @@ input:focus, select:focus {
 const $ = id => document.getElementById(id);
 
 const LEVELS = {
-  easy: {
-    label: "Easy",
-    clues: 40
-  },
-  medium: {
-    label: "Medium",
-    clues: 32
-  },
-  hard: {
-    label: "Hard",
-    clues: 28
-  },
-  expert: {
-    label: "Extra hard",
-    clues: 25
-  }
+  easy: { label: "Easy", clues: 40 },
+  medium: { label: "Medium", clues: 32 },
+  hard: { label: "Hard", clues: 28 },
+  expert: { label: "Extra hard", clues: 25 }
 };
 
-const R = [];
-const C = [];
-const B = [];
+const ROW = [];
+const COL = [];
+const BOX = [];
 const PEERS = [];
 
 for (let i = 0; i < 81; i++) {
-  R[i] = (i / 9) | 0;
-  C[i] = i % 9;
+  ROW[i] = Math.floor(i / 9);
+  COL[i] = i % 9;
 
-  B[i] =
-    ((R[i] / 3) | 0) * 3 +
-    ((C[i] / 3) | 0);
+  BOX[i] =
+    Math.floor(ROW[i] / 3) * 3 +
+    Math.floor(COL[i] / 3);
 }
 
 for (let i = 0; i < 81; i++) {
-
   PEERS[i] = [];
 
   for (let j = 0; j < 81; j++) {
-
     if (
       i !== j &&
       (
-        R[i] === R[j] ||
-        C[i] === C[j] ||
-        B[i] === B[j]
+        ROW[i] === ROW[j] ||
+        COL[i] === COL[j] ||
+        BOX[i] === BOX[j]
       )
     ) {
       PEERS[i].push(j);
     }
-
   }
-
 }
 
 let random = Math.random;
 
-function shuffle(a) {
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
 
-  for (let i = a.length - 1; i > 0; i--) {
-
-    const j = (random() * (i + 1)) | 0;
-
-    [a[i], a[j]] = [a[j], a[i]];
-
+    [array[i], array[j]] =
+      [array[j], array[i]];
   }
 
-  return a;
-
+  return array;
 }
 
 function seeded(seed) {
-
   let x = seed >>> 0;
 
   return () => {
-
     x = (x + 0x6D2B79F5) | 0;
 
     let t = Math.imul(
@@ -949,151 +751,118 @@ function seeded(seed) {
     return (
       (t ^ (t >>> 14)) >>> 0
     ) / 4294967296;
-
   };
-
 }
 
-function popcount(x) {
+function popcount(n) {
+  let count = 0;
 
-  let n = 0;
-
-  while (x) {
-    x &= x - 1;
-    n++;
+  while (n) {
+    n &= n - 1;
+    count++;
   }
 
-  return n;
-
+  return count;
 }
 
 function solve(grid, limit = 1, randomize = false) {
+  const g = grid.slice();
 
   const rows = Array(9).fill(0);
   const cols = Array(9).fill(0);
   const boxes = Array(9).fill(0);
-  const g = grid.slice();
 
   for (let i = 0; i < 81; i++) {
-
     if (g[i]) {
-
       const bit = 1 << g[i];
 
-      rows[R[i]] |= bit;
-      cols[C[i]] |= bit;
-      boxes[B[i]] |= bit;
-
+      rows[ROW[i]] |= bit;
+      cols[COL[i]] |= bit;
+      boxes[BOX[i]] |= bit;
     }
-
   }
 
   let count = 0;
   let first = null;
 
-  function rec() {
-
+  function search() {
     let best = -1;
     let mask = 0;
-    let min = 10;
+    let minimum = 10;
 
     for (let i = 0; i < 81; i++) {
+      if (g[i]) continue;
 
-      if (!g[i]) {
-
-        const m = ~(
-          rows[R[i]] |
-          cols[C[i]] |
-          boxes[B[i]]
+      const available =
+        ~(
+          rows[ROW[i]] |
+          cols[COL[i]] |
+          boxes[BOX[i]]
         ) & 0x3fe;
 
-        const n = popcount(m);
+      const amount = popcount(available);
 
-        if (n < min) {
+      if (amount < minimum) {
+        minimum = amount;
+        best = i;
+        mask = available;
 
-          best = i;
-          mask = m;
-          min = n;
-
-          if (n <= 1) break;
-
-        }
-
+        if (amount <= 1) break;
       }
-
     }
 
-    if (best < 0) {
-
+    if (best === -1) {
       count++;
 
-      if (!first) {
-        first = g.slice();
-      }
+      if (!first) first = g.slice();
 
       return count >= limit;
-
     }
 
-    if (!min) return false;
+    if (minimum === 0) return false;
 
-    let ds = [];
+    const digits = [];
 
     for (let d = 1; d <= 9; d++) {
-
-      if (mask & (1 << d)) {
-        ds.push(d);
-      }
-
+      if (mask & (1 << d)) digits.push(d);
     }
 
-    if (randomize) {
-      shuffle(ds);
-    }
+    if (randomize) shuffle(digits);
 
-    for (const d of ds) {
-
+    for (const d of digits) {
       const bit = 1 << d;
 
       g[best] = d;
 
-      rows[R[best]] |= bit;
-      cols[C[best]] |= bit;
-      boxes[B[best]] |= bit;
+      rows[ROW[best]] |= bit;
+      cols[COL[best]] |= bit;
+      boxes[BOX[best]] |= bit;
 
-      if (rec()) return true;
+      if (search()) return true;
 
       g[best] = 0;
 
-      rows[R[best]] &= ~bit;
-      cols[C[best]] &= ~bit;
-      boxes[B[best]] &= ~bit;
-
+      rows[ROW[best]] &= ~bit;
+      cols[COL[best]] &= ~bit;
+      boxes[BOX[best]] &= ~bit;
     }
 
     return false;
-
   }
 
-  rec();
+  search();
 
-  return {
-    count,
-    first
-  };
-
+  return { count, first };
 }
 
-function generate(level, seed) {
+function generate(level, seed = null) {
+  const oldRandom = random;
 
-  const old = random;
-
-  if (seed != null) {
+  if (seed !== null) {
     random = seeded(seed);
   }
 
   try {
-
     const solution = solve(
       Array(81).fill(0),
       1,
@@ -1105,58 +874,46 @@ function generate(level, seed) {
     let clues = 81;
 
     const positions = shuffle(
-      Array.from(
-        { length: 81 },
-        (_, n) => n
-      )
+      Array.from({ length: 81 }, (_, i) => i)
     );
 
     for (const i of positions) {
+      if (clues <= LEVELS[level].clues) break;
 
-      if (clues <= LEVELS[level].clues) {
-        break;
-      }
-
-      const v = puzzle[i];
+      const old = puzzle[i];
 
       puzzle[i] = 0;
 
-      if (solve(puzzle, 2, false).count === 1) {
+      if (solve(puzzle, 2).count === 1) {
         clues--;
       } else {
-        puzzle[i] = v;
+        puzzle[i] = old;
       }
-
     }
 
-    return {
-      puzzle,
-      solution
-    };
+    return { puzzle, solution };
 
   } finally {
-
-    random = old;
-
+    random = oldRandom;
   }
-
 }
 
+/* GAME STATE */
+
 let screen = "home";
-let mode = "single";
+let mode = "solo";
 let level = "medium";
 
 let puzzle = [];
 let solution = [];
 let values = [];
 let notes = [];
+let moves = [];
 
 let selected = -1;
-let moveHistory = [];
-
-let seconds = 0;
 let mistakes = 0;
-let hintCount = 0;
+let hints = 0;
+let seconds = 0;
 
 let notesMode = false;
 let paused = false;
@@ -1164,1221 +921,991 @@ let finished = false;
 
 let timer = null;
 
+/* MULTIPLAYER STATE */
+
 let peer = null;
-let hostId = "";
 let isHost = false;
+let roomCode = "";
 let myId = "";
 let myName = "";
 
+let hostConnection = null;
 let connections = new Map();
-let players = {};
+let players = new Map();
 
-let winner = null;
 let raceStarted = false;
+let winner = "";
+let attempt = 0;
+let activeSession = 0;
 
 function show(name) {
-
   screen = name;
 
-  for (const s of ["home", "lobby", "game"]) {
-    $(s).hidden = s !== name;
+  for (const id of ["home", "lobby", "game"]) {
+    $(id).hidden = id !== name;
   }
+}
 
-  $("menuBtn").hidden = name === "home";
-
+function gameUrl() {
+  return location.origin + location.pathname;
 }
 
 function validName() {
-
-  myName = $("playerName")
-    .value
+  myName = $("playerName").value
     .trim()
     .replace(/\s+/g, " ")
     .slice(0, 20);
 
   if (!myName) {
-
     $("homeMessage").textContent =
-      "Type your name first.";
+      "Enter your name first.";
 
     return false;
-
   }
 
   return true;
-
 }
 
-function fmt(n) {
+function resetConnections() {
+  activeSession++;
 
+  if (peer) {
+    peer.destroy();
+    peer = null;
+  }
+
+  connections.clear();
+  players.clear();
+
+  hostConnection = null;
+  roomCode = "";
+  myId = "";
+  isHost = false;
+  raceStarted = false;
+  winner = "";
+}
+
+function goHome() {
+  clearInterval(timer);
+
+  resetConnections();
+
+  $("pauseScreen").hidden = true;
+  $("winScreen").hidden = true;
+  $("homeMessage").textContent = "";
+
+  paused = false;
+  finished = false;
+
+  show("home");
+}
+
+/* FOUR CHARACTER ROOM CODE */
+
+function makeRoomCode() {
+  const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  const bytes = new Uint32Array(4);
+  crypto.getRandomValues(bytes);
+
+  let code = "";
+
+  for (let i = 0; i < 4; i++) {
+    code += letters[bytes[i] % letters.length];
+  }
+
+  return code;
+}
+
+function sendAll(data) {
+  for (const connection of connections.values()) {
+    if (connection.open) {
+      connection.send(data);
+    }
+  }
+}
+
+function roster() {
+  return Array.from(players.entries()).map(
+    ([id, player]) => ({
+      id,
+      name: player.name
+    })
+  );
+}
+
+function renderPlayers(list = roster()) {
+  const ul = $("playerList");
+
+  ul.textContent = "";
+
+  for (const player of list) {
+    const li = document.createElement("li");
+
+    li.textContent =
+      player.name +
+      (player.id === roomCode ? " (host)" : "");
+
+    ul.appendChild(li);
+  }
+}
+
+function openLobby() {
+  show("lobby");
+
+  $("roomCode").value = roomCode;
+
+  $("gameLink").href = gameUrl();
+  $("gameLink").textContent = gameUrl();
+
+  $("readyMessage").hidden = !isHost;
+  $("startRace").hidden = !isHost;
+  $("lobbySettings").hidden = !isHost;
+
+  $("lobbyMessage").textContent = isHost
+    ? "Share your code with friends."
+    : "Joined! Wait for the host to start.";
+
+  renderPlayers();
+}
+
+function hostGame() {
+  if (!validName()) return;
+
+  resetConnections();
+
+  isHost = true;
+  attempt = 0;
+
+  $("homeMessage").textContent = "Creating room…";
+
+  const session = activeSession;
+
+  function createRoom() {
+    if (session !== activeSession) return;
+
+    if (++attempt > 12) {
+      $("homeMessage").textContent =
+        "Could not create a room. Please try again.";
+
+      resetConnections();
+      return;
+    }
+
+    roomCode = makeRoomCode();
+
+    try {
+      peer = new Peer(roomCode);
+
+    } catch {
+      $("homeMessage").textContent =
+        "Multiplayer could not load.";
+
+      resetConnections();
+      return;
+    }
+
+    const currentPeer = peer;
+
+    currentPeer.on("open", id => {
+      if (session !== activeSession) return;
+
+      myId = id;
+      roomCode = id;
+
+      players.set(myId, {
+        name: myName
+      });
+
+      $("lobbyLevel").value = $("hostLevel").value;
+      $("homeMessage").textContent = "";
+
+      openLobby();
+    });
+
+    currentPeer.on("connection", connection => {
+      if (session !== activeSession) {
+        connection.close();
+        return;
+      }
+
+      acceptPlayer(connection);
+    });
+
+    currentPeer.on("error", error => {
+      if (session !== activeSession) return;
+
+      if (error.type === "unavailable-id" && !myId) {
+        currentPeer.destroy();
+        createRoom();
+        return;
+      }
+
+      if (!myId) {
+        $("homeMessage").textContent =
+          "Could not create room. Try again.";
+
+        resetConnections();
+      } else {
+        $("lobbyMessage").textContent =
+          "Room connection interrupted.";
+      }
+    });
+  }
+
+  createRoom();
+}
+
+function acceptPlayer(connection) {
+  connection.on("data", data => {
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "join") {
+      if (raceStarted) {
+        connection.send({
+          type: "error",
+          message: "The race has already started."
+        });
+
+        return;
+      }
+
+      const name = String(data.name || "Player")
+        .trim()
+        .slice(0, 20);
+
+      connections.set(connection.peer, connection);
+
+      players.set(connection.peer, {
+        name: name || "Player"
+      });
+
+      sendAll({
+        type: "roster",
+        players: roster(),
+        code: roomCode
+      });
+
+      renderPlayers();
+    }
+
+    if (
+      data.type === "finish" &&
+      raceStarted &&
+      players.has(connection.peer)
+    ) {
+      if (!winner) {
+        winner = connection.peer;
+      }
+
+      sendAll({
+        type: "winner",
+        winner,
+        name: players.get(winner).name
+      });
+
+      $("raceStatus").textContent =
+        players.get(winner).name + " won the race!";
+    }
+  });
+
+  connection.on("close", () => {
+    connections.delete(connection.peer);
+    players.delete(connection.peer);
+
+    if (!raceStarted) {
+      renderPlayers();
+
+      sendAll({
+        type: "roster",
+        players: roster(),
+        code: roomCode
+      });
+    }
+  });
+}
+
+function joinGame() {
+  if (!validName()) return;
+
+  const code = $("joinCode").value
+    .trim()
+    .toUpperCase();
+
+  if (!/^[A-Z0-9]{4}$/.test(code)) {
+    $("homeMessage").textContent =
+      "Enter a four-character room code.";
+
+    return;
+  }
+
+  resetConnections();
+
+  roomCode = code;
+
+  const session = activeSession;
+
+  $("homeMessage").textContent =
+    "Joining room " + code + "…";
+
+  try {
+    peer = new Peer();
+
+  } catch {
+    $("homeMessage").textContent =
+      "Multiplayer could not load.";
+
+    return;
+  }
+
+  peer.on("open", id => {
+    if (session !== activeSession) return;
+
+    myId = id;
+
+    hostConnection = peer.connect(code, {
+      reliable: true
+    });
+
+    hostConnection.on("open", () => {
+      hostConnection.send({
+        type: "join",
+        name: myName
+      });
+    });
+
+    hostConnection.on("data", receiveMessage);
+
+    hostConnection.on("close", () => {
+      if (session !== activeSession) return;
+
+      goHome();
+
+      $("homeMessage").textContent =
+        "The host left the room.";
+    });
+
+    hostConnection.on("error", () => {
+      if (session !== activeSession) return;
+
+      resetConnections();
+
+      $("homeMessage").textContent =
+        "Could not join. Check the room code.";
+    });
+  });
+
+  peer.on("error", error => {
+    if (session !== activeSession) return;
+
+    resetConnections();
+
+    $("homeMessage").textContent =
+      error.type === "peer-unavailable"
+        ? "Room not found. Ask your friend for a new code."
+        : "Could not join the room. Try again.";
+  });
+}
+
+function receiveMessage(data) {
+  if (!data || typeof data !== "object") return;
+
+  if (
+    data.type === "roster" &&
+    Array.isArray(data.players)
+  ) {
+    players = new Map(
+      data.players.map(p => [p.id, { name: p.name }])
+    );
+
+    roomCode = data.code;
+
+    openLobby();
+    renderPlayers(data.players);
+  }
+
+  if (
+    data.type === "start" &&
+    Object.hasOwn(LEVELS, data.level) &&
+    Number.isInteger(data.seed)
+  ) {
+    raceStarted = true;
+
+    startGame(data.level, "multi", data.seed);
+  }
+
+  if (data.type === "winner") {
+    winner = data.winner;
+
+    $("raceStatus").textContent =
+      String(data.name) + " won the race!";
+  }
+
+  if (data.type === "error") {
+    const message = String(data.message || "Could not join.");
+
+    resetConnections();
+
+    show("home");
+
+    $("homeMessage").textContent = message;
+  }
+}
+
+function startRace() {
+  if (!isHost || raceStarted) return;
+
+  const selectedLevel = $("lobbyLevel").value;
+
+  const seed = Math.floor(
+    Math.random() * 2000000000
+  ) + 1;
+
+  raceStarted = true;
+
+  sendAll({
+    type: "start",
+    level: selectedLevel,
+    seed
+  });
+
+  startGame(selectedLevel, "multi", seed);
+}
+
+/* COPY INVITATION */
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+
+    $("lobbyMessage").textContent = "Copied!";
+
+  } catch {
+    $("lobbyMessage").textContent =
+      "Copy this text manually.";
+
+    const field = document.createElement("textarea");
+
+    field.value = text;
+    field.readOnly = true;
+
+    $("lobbyMessage").appendChild(field);
+
+    field.style.width = "100%";
+    field.select();
+  }
+}
+
+$("copyCode").onclick = () => {
+  copyText(roomCode);
+};
+
+$("copyInvite").onclick = () => {
+  copyText(
+    "Join my Nine by Nine Sudoku game!\n\n" +
+    "Game link: " + gameUrl() + "\n" +
+    "Room code: " + roomCode + "\n\n" +
+    "Open the link, enter the code and tap Join game."
+  );
+};
+
+/* GAME FUNCTIONS */
+
+function formatTime(n) {
   return (
-    String((n / 60) | 0).padStart(2, "0") +
+    String(Math.floor(n / 60)).padStart(2, "0") +
     ":" +
     String(n % 60).padStart(2, "0")
   );
-
 }
 
-function beginGame(l, m, s) {
+function message(text) {
+  $("status").textContent = text;
+}
 
-  level = l;
-  mode = m;
+function updateStats() {
+  $("timeStat").textContent = formatTime(seconds);
+  $("mistakeStat").textContent = mistakes;
+  $("hintStat").textContent = hints;
+  $("levelStat").textContent = LEVELS[level].label;
+}
 
-  const g = generate(level, s);
+function startGame(difficulty, gameMode, seed = null) {
+  clearInterval(timer);
 
-  puzzle = g.puzzle;
-  solution = g.solution;
+  level = difficulty;
+  mode = gameMode;
+
+  const generated = generate(level, seed);
+
+  puzzle = generated.puzzle;
+  solution = generated.solution;
 
   values = puzzle.slice();
-
   notes = Array(81).fill(0);
+  moves = [];
 
   selected = -1;
-  moveHistory = [];
-
-  seconds = 0;
   mistakes = 0;
-  hintCount = 0;
+  hints = 0;
+  seconds = 0;
 
   notesMode = false;
   paused = false;
   finished = false;
 
+  $("pauseScreen").hidden = true;
+  $("winScreen").hidden = true;
+
   $("gameMode").textContent =
-    m === "multi"
-      ? "Multiplayer race"
-      : "Single player";
+    mode === "multi" ? "Multiplayer race" : "Single player";
 
-  $("gameTitle").textContent =
-    LEVELS[l].label + " Sudoku";
+  $("raceStatus").textContent =
+    mode === "multi" ? "Race started!" : "";
 
-  $("statLevel").textContent =
-    LEVELS[l].label;
+  $("newBtn").hidden = mode === "multi";
+  $("pauseBtn").hidden = mode === "multi";
 
-  $("time").textContent = "00:00";
-  $("mistakes").textContent = "0";
-  $("hints").textContent = "0";
-
-  $("raceLine").textContent =
-    m === "multi"
-      ? "Waiting for race results…"
-      : "Solo puzzle";
-
-  $("notesBtn").textContent = "Notes off";
-
-  $("notesBtn").setAttribute(
-    "aria-pressed",
-    "false"
-  );
-
-  $("pauseVeil").hidden = true;
-  $("winVeil").hidden = true;
-
-  drawBoard();
   show("game");
 
-  say("Select an empty cell.");
+  updateStats();
+  updateNotesButton();
+  drawBoard();
 
-  clearInterval(timer);
+  message("Select an empty cell.");
 
   timer = setInterval(() => {
-
-    if (
-      screen === "game" &&
-      !paused &&
-      !finished
-    ) {
-
+    if (screen === "game" && !paused && !finished) {
       seconds++;
-
-      $("time").textContent = fmt(seconds);
-
+      updateStats();
     }
-
   }, 1000);
-
-}
-
-function say(t) {
-  $("statusLine").textContent = t;
-}
-
-function makePad() {
-
-  const p = $("pad");
-
-  p.textContent = "";
-
-  for (let d = 1; d <= 9; d++) {
-
-    const b = document.createElement("button");
-
-    b.className = "key";
-    b.type = "button";
-
-    const left = Math.max(
-      0,
-      9 - values.filter(v => v === d).length
-    );
-
-    b.innerHTML =
-      d + "<small>" + left + " left</small>";
-
-    b.onclick = () => put(d);
-
-    p.appendChild(b);
-
-  }
-
 }
 
 function drawBoard() {
-
   const board = $("board");
 
   board.textContent = "";
 
-  const val =
-    selected >= 0
-      ? values[selected]
-      : 0;
-
-  const peers =
-    selected >= 0
-      ? new Set(PEERS[selected])
-      : new Set();
-
-  const bad = new Set();
-
   for (let i = 0; i < 81; i++) {
+    const cell = document.createElement("button");
+
+    cell.type = "button";
+    cell.className = "cell";
+
+    if (COL[i] === 2 || COL[i] === 5) {
+      cell.classList.add("box-right");
+    }
+
+    if (ROW[i] === 2 || ROW[i] === 5) {
+      cell.classList.add("box-bottom");
+    }
+
+    if (puzzle[i]) {
+      cell.classList.add("given");
+    }
+
+    if (
+      selected >= 0 &&
+      PEERS[selected].includes(i)
+    ) {
+      cell.classList.add("related");
+    }
+
+    if (selected === i) {
+      cell.classList.add("selected");
+    }
 
     if (
       values[i] &&
       !puzzle[i] &&
-      PEERS[i].some(
-        j => values[j] === values[i]
-      )
+      values[i] !== solution[i]
     ) {
-      bad.add(i);
-    }
-
-  }
-
-  for (let i = 0; i < 81; i++) {
-
-    const b = document.createElement("button");
-
-    b.type = "button";
-    b.className = "cell";
-
-    if (puzzle[i]) {
-      b.classList.add("given");
-    }
-
-    if (i === selected) {
-
-      b.classList.add("selected");
-
-    } else if (val && values[i] === val) {
-
-      b.classList.add("same");
-
-    } else if (peers.has(i)) {
-
-      b.classList.add("peer");
-
-    }
-
-    if (
-      bad.has(i) ||
-      (
-        !puzzle[i] &&
-        values[i] &&
-        values[i] !== solution[i]
-      )
-    ) {
-      b.classList.add("bad");
+      cell.classList.add("wrong");
     }
 
     if (values[i]) {
-
-      b.textContent = values[i];
+      cell.textContent = values[i];
 
     } else if (notes[i]) {
+      const container = document.createElement("span");
 
-      const ns = document.createElement("span");
-
-      ns.className = "notes";
+      container.className = "notes";
 
       for (let d = 1; d <= 9; d++) {
+        const item = document.createElement("span");
 
-        const x = document.createElement("i");
+        item.textContent =
+          notes[i] & (1 << d) ? d : "";
 
-        x.textContent =
-          notes[i] & (1 << d)
-            ? d
-            : "";
-
-        ns.appendChild(x);
-
+        container.appendChild(item);
       }
 
-      b.appendChild(ns);
-
+      cell.appendChild(container);
     }
 
-    b.setAttribute(
+    cell.setAttribute(
       "aria-label",
-      "Row " + (R[i] + 1) +
-      ", column " + (C[i] + 1) +
+      "Row " + (ROW[i] + 1) +
+      ", column " + (COL[i] + 1) +
       ", " + (values[i] || "empty")
     );
 
-    b.onclick = () => {
+    cell.onclick = () => {
+      if (paused || finished) return;
 
-      if (!paused && !finished) {
+      selected = i;
 
-        selected = i;
+      drawBoard();
 
-        drawBoard();
-
-        say(
-          "Row " + (R[i] + 1) +
-          ", column " + (C[i] + 1) +
-          (puzzle[i] ? " · given" : "")
-        );
-
-      }
-
+      message(
+        "Row " + (ROW[i] + 1) +
+        ", column " + (COL[i] + 1)
+      );
     };
 
-    board.appendChild(b);
-
+    board.appendChild(cell);
   }
 
-  makePad();
+  $("undoBtn").disabled = !moves.length || finished;
 
-  $("undoBtn").disabled =
-    !moveHistory.length || finished;
-
-  $("eraseBtn").disabled = finished;
-  $("hintBtn").disabled = finished;
-
+  drawPad();
 }
 
-function save() {
+function drawPad() {
+  const pad = $("pad");
 
-  moveHistory.push({
+  pad.textContent = "";
+
+  for (let d = 1; d <= 9; d++) {
+    const button = document.createElement("button");
+
+    button.className = "key";
+    button.textContent = d;
+
+    button.onclick = () => putNumber(d);
+
+    pad.appendChild(button);
+  }
+}
+
+function saveMove() {
+  moves.push({
     values: values.slice(),
     notes: notes.slice()
   });
 
-  if (moveHistory.length > 250) {
-    moveHistory.shift();
+  if (moves.length > 250) {
+    moves.shift();
   }
-
 }
 
-function put(d) {
-
+function putNumber(d) {
   if (paused || finished) return;
 
   if (selected < 0) {
-    return say("Select a cell first.");
+    message("Select a cell first.");
+    return;
   }
 
   if (puzzle[selected]) {
-    return say("That number is a given.");
+    message("That number is given.");
+    return;
   }
 
+  if (notesMode && values[selected]) {
+    message("Erase the number before adding notes.");
+    return;
+  }
+
+  saveMove();
+
   if (notesMode) {
-
-    if (values[selected]) {
-      return say(
-        "Erase the number before adding notes."
-      );
-    }
-
-    save();
-
     notes[selected] ^= 1 << d;
 
   } else {
-
-    save();
-
     if (values[selected] === d) {
-
       values[selected] = 0;
 
     } else {
-
       values[selected] = d;
       notes[selected] = 0;
 
-      if (values[selected] !== solution[selected]) {
-
+      if (d !== solution[selected]) {
         mistakes++;
-
-        $("mistakes").textContent = mistakes;
-
+        message("Try another number.");
+      } else {
+        message("Correct!");
       }
-
     }
-
   }
 
+  updateStats();
   drawBoard();
-
-  if (
-    values.every(
-      (v, i) => v === solution[i]
-    )
-  ) {
-    complete();
-  }
-
+  checkWin();
 }
 
 function erase() {
-
   if (
     paused ||
     finished ||
     selected < 0 ||
-    puzzle[selected] ||
-    (
-      !values[selected] &&
-      !notes[selected]
-    )
-  ) {
-    return;
-  }
+    puzzle[selected]
+  ) return;
 
-  save();
+  saveMove();
 
   values[selected] = 0;
   notes[selected] = 0;
 
   drawBoard();
 
-  say("Cell erased.");
-
+  message("Cell erased.");
 }
 
 function undo() {
+  if (paused || finished || !moves.length) return;
 
-  if (
-    paused ||
-    finished ||
-    !moveHistory.length
-  ) {
-    return;
-  }
+  const previous = moves.pop();
 
-  const h = moveHistory.pop();
-
-  values = h.values;
-  notes = h.notes;
+  values = previous.values;
+  notes = previous.notes;
 
   drawBoard();
 
-  say("Last move undone.");
-
+  message("Last move undone.");
 }
 
-function hint() {
-
+function giveHint() {
   if (paused || finished) return;
 
-  let i =
+  let i = -1;
+
+  if (
     selected >= 0 &&
     !puzzle[selected] &&
     values[selected] !== solution[selected]
-      ? selected
-      : -1;
+  ) {
+    i = selected;
+  }
 
   if (i < 0) {
-
     i = values.findIndex(
-      (v, n) =>
-        !puzzle[n] &&
-        v !== solution[n]
+      (v, index) =>
+        !puzzle[index] &&
+        v !== solution[index]
     );
-
   }
 
-  if (i < 0) {
-    return say("No hint needed.");
-  }
+  if (i < 0) return;
 
-  save();
+  saveMove();
 
   values[i] = solution[i];
   notes[i] = 0;
 
   selected = i;
+  hints++;
 
-  hintCount++;
-
-  $("hints").textContent = hintCount;
-
+  updateStats();
   drawBoard();
 
-  say(
+  message(
     "Hint placed in row " +
-    (R[i] + 1) +
+    (ROW[i] + 1) +
     ", column " +
-    (C[i] + 1) +
-    "."
+    (COL[i] + 1) + "."
   );
 
-  if (
-    values.every(
-      (v, n) => v === solution[n]
-    )
-  ) {
-    complete();
-  }
-
+  checkWin();
 }
 
-function complete() {
+function updateNotesButton() {
+  $("notesBtn").textContent =
+    notesMode ? "Notes on" : "Notes off";
+
+  $("notesBtn").classList.toggle(
+    "active",
+    notesMode
+  );
+}
+
+function toggleNotes() {
+  if (paused || finished) return;
+
+  notesMode = !notesMode;
+
+  updateNotesButton();
+
+  message(
+    notesMode ? "Notes mode on." : "Notes mode off."
+  );
+}
+
+function togglePause() {
+  if (
+    mode === "multi" ||
+    finished ||
+    screen !== "game"
+  ) return;
+
+  paused = !paused;
+
+  $("pauseScreen").hidden = !paused;
+}
+
+function checkWin() {
+  if (!values.every(
+    (v, i) => v === solution[i]
+  )) return;
 
   finished = true;
 
   clearInterval(timer);
 
   if (mode === "multi") {
-    finishRace();
-  }
-
-  $("winPill").textContent =
-    mode === "multi"
-      ? "Multiplayer race"
-      : "Puzzle complete";
-
-  $("winTitle").textContent =
-    mode === "multi" &&
-    winner &&
-    winner !== myId
-      ? "Puzzle solved!"
-      : "Solved!";
-
-  $("winText").textContent =
-    (
-      winner && players[winner]
-        ? players[winner].name + " won. "
-        : ""
-    ) +
-    "Time: " + fmt(seconds) +
-    " · Mistakes: " + mistakes +
-    " · Hints: " + hintCount;
-
-  $("winVeil").hidden = false;
-
-}
-
-function togglePause() {
-
-  if (finished) return;
-
-  paused = !paused;
-
-  $("pauseVeil").hidden = !paused;
-
-  $("pauseBtn").textContent =
-    paused ? "Resume" : "Pause";
-
-  $("board").classList.toggle(
-    "paused",
-    paused
-  );
-
-}
-
-/* MULTIPLAYER */
-
-function inviteUrl() {
-
-  const u = new URL(location.href);
-
-  u.searchParams.set("room", hostId);
-
-  return u.toString();
-
-}
-
-function broadcast(data) {
-
-  for (const c of connections.values()) {
-
-    if (c.open) {
-      c.send(data);
-    }
-
-  }
-
-}
-
-function renderPlayers() {
-
-  const ul = $("playerList");
-
-  ul.textContent = "";
-
-  Object.entries(players).forEach(
-    ([id, p]) => {
-
-      const li = document.createElement("li");
-
-      li.textContent =
-        p.name +
-        (id === hostId ? " (host)" : "");
-
-      ul.appendChild(li);
-
-    }
-  );
-
-  if (isHost) {
-
-    broadcast({
-      type: "roster",
-      players
-    });
-
-  }
-
-}
-
-function openLobby() {
-
-  show("lobby");
-
-  $("roomCodeDisplay").textContent = hostId;
-
-  $("inviteLink").href = inviteUrl();
-
-  $("inviteLink").textContent = inviteUrl();
-
-  $("hostSettings").hidden = !isHost;
-
-  $("startRace").hidden = !isHost;
-
-  /* SHOW GREEN MESSAGE FOR HOST */
-
-  $("roomReady").hidden = !isHost;
-
-  $("lobbyText").textContent =
-    isHost
-      ? "Share the invite link. Start when everyone is ready."
-      : "You joined. Wait for the host to start.";
-
-  renderPlayers();
-
-}
-
-function hostGame() {
-
-  if (!validName()) return;
-
-  mode = "multi";
-  isHost = true;
-
-  raceStarted = false;
-  winner = null;
-
-  players = {};
-  connections.clear();
-
-  $("lobbyLevel").value =
-    $("hostLevel").value;
-
-  $("lobbyMessage").textContent =
-    "Connecting…";
-
-  peer = new Peer();
-
-  peer.on("open", id => {
-
-    myId = id;
-    hostId = id;
-
-    players[id] = {
-      name: myName
-    };
-
-    peer.on("connection", accept);
-
-    $("lobbyMessage").textContent = "";
-
-    openLobby();
-
-  });
-
-  peer.on("error", e => {
-
-    $("homeMessage").textContent =
-      "Connection error: " + e.type;
-
-  });
-
-}
-
-function accept(conn) {
-
-  conn.on("data", data => {
-
-    if (!data || typeof data !== "object") {
-      return;
-    }
-
-    if (
-      data.type === "join" &&
-      !raceStarted
-    ) {
-
-      connections.set(conn.peer, conn);
-
-      players[conn.peer] = {
-        name: String(
-          data.name || "Player"
-        ).slice(0, 20)
-      };
-
-      conn.send({
-        type: "roster",
-        players
-      });
-
-      renderPlayers();
-
-    }
-
-    if (
-      data.type === "finish" &&
-      raceStarted &&
-      players[conn.peer]
-    ) {
-
-      players[conn.peer].finished = true;
-
+    if (isHost) {
       if (!winner) {
-        winner = conn.peer;
+        winner = myId;
       }
 
-      broadcast({
-        type: "state",
-        players,
-        winner
+      sendAll({
+        type: "winner",
+        winner,
+        name: players.get(winner)?.name || myName
       });
 
-      updateRace();
-
-    }
-
-  });
-
-  conn.on("close", () => {
-
-    connections.delete(conn.peer);
-
-    if (!raceStarted) {
-
-      delete players[conn.peer];
-
-      renderPlayers();
-
-    }
-
-  });
-
-}
-
-function joinGame(code) {
-
-  if (!validName()) return;
-
-  if (!code) {
-
-    $("homeMessage").textContent =
-      "Enter the room code or open the invite link.";
-
-    return;
-
-  }
-
-  mode = "multi";
-  isHost = false;
-
-  hostId = code.trim();
-
-  players = {};
-  connections.clear();
-
-  $("homeMessage").textContent =
-    "Connecting to host…";
-
-  peer = new Peer();
-
-  peer.on("open", id => {
-
-    myId = id;
-
-    const c = peer.connect(
-      hostId,
-      {
-        reliable: true
-      }
-    );
-
-    connections.set(hostId, c);
-
-    c.on("open", () => {
-
-      c.send({
-        type: "join",
-        name: myName
-      });
-
-    });
-
-    c.on("data", guestMessage);
-
-    c.on("error", () => {
-
-      $("homeMessage").textContent =
-        "Could not connect. Check the room code.";
-
-    });
-
-  });
-
-  peer.on("error", e => {
-
-    $("homeMessage").textContent =
-      "Connection error: " + e.type;
-
-  });
-
-}
-
-function guestMessage(data) {
-
-  if (!data || typeof data !== "object") {
-    return;
-  }
-
-  if (data.type === "roster") {
-
-    players = data.players || {};
-
-    openLobby();
-
-  }
-
-  if (data.type === "start") {
-
-    raceStarted = true;
-
-    beginGame(
-      data.level,
-      "multi",
-      data.seed
-    );
-
-  }
-
-  if (data.type === "state") {
-
-    players = data.players || players;
-    winner = data.winner || winner;
-
-    updateRace();
-
-  }
-
-  if (data.type === "error") {
-
-    $("homeMessage").textContent =
-      data.text || "The host could not start.";
-
-  }
-
-}
-
-function startRace() {
-
-  if (!isHost || raceStarted) return;
-
-  const l = $("lobbyLevel").value;
-
-  const s =
-    Math.floor(
-      Math.random() * 2000000000
-    ) + 1;
-
-  raceStarted = true;
-  winner = null;
-
-  broadcast({
-    type: "start",
-    level: l,
-    seed: s
-  });
-
-  beginGame(l, "multi", s);
-
-}
-
-function finishRace() {
-
-  if (isHost) {
-
-    players[myId].finished = true;
-
-    if (!winner) {
-      winner = myId;
-    }
-
-    broadcast({
-      type: "state",
-      players,
-      winner
-    });
-
-  } else {
-
-    const c = connections.get(hostId);
-
-    if (c && c.open) {
-
-      c.send({
+    } else if (
+      hostConnection &&
+      hostConnection.open
+    ) {
+      hostConnection.send({
         type: "finish"
       });
-
     }
-
   }
 
-  updateRace();
+  $("winText").textContent =
+    "Time: " + formatTime(seconds) +
+    " · Mistakes: " + mistakes +
+    " · Hints: " + hints;
 
-}
-
-function updateRace() {
-
-  if (mode !== "multi") return;
-
-  const p = winner && players[winner];
-
-  $("raceLine").textContent =
-    p
-      ? p.name + " won the race!"
-      : Object.keys(players).length +
-        " players racing";
-
-  if (finished && p) {
-
-    $("winText").textContent =
-      p.name + " won. Your time: " +
-      fmt(seconds) +
-      " · Mistakes: " + mistakes +
-      " · Hints: " + hintCount;
-
-  }
-
-}
-
-function goHome() {
-
-  clearInterval(timer);
-
-  if (peer) {
-
-    peer.destroy();
-    peer = null;
-
-  }
-
-  connections.clear();
-
-  players = {};
-  hostId = "";
-  myId = "";
-
-  isHost = false;
-  raceStarted = false;
-  winner = null;
-
-  $("winVeil").hidden = true;
-  $("pauseVeil").hidden = true;
-  $("roomReady").hidden = true;
-
-  $("homeMessage").textContent = "";
-
-  show("home");
-
-  const u = new URL(location.href);
-
-  u.searchParams.delete("room");
-
-  window.history.replaceState(
-    null,
-    "",
-    u.toString()
-  );
-
+  $("winScreen").hidden = false;
 }
 
 /* BUTTONS */
 
-$("singleBtn").onclick = () => {
+$("soloBtn").onclick = () => {
+  resetConnections();
 
-  if (validName()) {
-
-    beginGame(
-      $("singleLevel").value,
-      "single",
-      null
-    );
-
-  }
-
+  startGame(
+    $("soloLevel").value,
+    "solo"
+  );
 };
 
 $("hostBtn").onclick = hostGame;
-
-$("joinBtn").onclick = () => {
-
-  joinGame($("joinCode").value);
-
-};
-
-$("lobbyLevel").onchange = () => {
-
-  if (isHost) {
-
-    $("hostLevel").value =
-      $("lobbyLevel").value;
-
-  }
-
-};
-
+$("joinBtn").onclick = joinGame;
 $("startRace").onclick = startRace;
 
 $("leaveLobby").onclick = goHome;
-$("quitGame").onclick = goHome;
 $("menuBtn").onclick = goHome;
-$("winMenuBtn").onclick = goHome;
-
-$("copyInvite").onclick = async () => {
-
-  try {
-
-    await navigator.clipboard.writeText(
-      inviteUrl()
-    );
-
-    $("lobbyMessage").textContent =
-      "Invite link copied.";
-
-  } catch {
-
-    $("lobbyMessage").textContent =
-      "Copy the invite link above.";
-
-  }
-
-};
-
-$("playAgainBtn").onclick = () => {
-
-  $("winVeil").hidden = true;
-
-  if (mode === "single") {
-
-    beginGame(
-      level,
-      "single",
-      null
-    );
-
-  } else {
-
-    goHome();
-
-  }
-
-};
+$("againBtn").onclick = goHome;
 
 $("undoBtn").onclick = undo;
 $("eraseBtn").onclick = erase;
-$("hintBtn").onclick = hint;
-
-$("notesBtn").onclick = () => {
-
-  notesMode = !notesMode;
-
-  $("notesBtn").textContent =
-    notesMode ? "Notes on" : "Notes off";
-
-  $("notesBtn").setAttribute(
-    "aria-pressed",
-    String(notesMode)
-  );
-
-  say(
-    notesMode
-      ? "Notes mode on."
-      : "Notes mode off."
-  );
-
-};
+$("hintBtn").onclick = giveHint;
+$("notesBtn").onclick = toggleNotes;
 
 $("pauseBtn").onclick = togglePause;
 $("resumeBtn").onclick = togglePause;
 
-$("newPuzzleBtn").onclick = () => {
+$("newBtn").onclick = () => {
+  if (mode !== "solo") return;
 
-  if (mode === "single") {
-
-    beginGame(
-      level,
-      "single",
-      null
-    );
-
-  } else {
-
-    say(
-      "Return to the menu to start another race."
-    );
-
+  if (confirm("Start a new puzzle?")) {
+    startGame(level, "solo");
   }
-
 };
 
-/* KEYBOARD CONTROLS */
+$("joinCode").addEventListener("input", event => {
+  event.target.value = event.target.value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 4);
+});
 
-document.addEventListener("keydown", e => {
+/* KEYBOARD */
 
-  if (screen !== "game") return;
+document.addEventListener("keydown", event => {
+  if (screen !== "game" || finished) return;
 
-  if (e.key === "p" || e.key === "P") {
+  const key = event.key.toLowerCase();
 
+  if (key === "p") {
     togglePause();
-
     return;
-
   }
 
   if (paused) return;
 
-  if (/^[1-9]$/.test(e.key)) {
-
-    put(+e.key);
-
+  if (/^[1-9]$/.test(key)) {
+    putNumber(Number(key));
     return;
-
   }
 
   if (
-    ["Backspace", "Delete", "0"].includes(e.key)
+    key === "backspace" ||
+    key === "delete" ||
+    key === "0"
   ) {
-
-    e.preventDefault();
-
+    event.preventDefault();
     erase();
-
     return;
-
   }
 
-  if (e.key.toLowerCase() === "n") {
-
-    $("notesBtn").click();
-
+  if (key === "n") {
+    toggleNotes();
     return;
-
   }
 
-  if (e.key.toLowerCase() === "u") {
-
+  if (key === "u") {
     undo();
-
     return;
-
   }
 
-  if (e.key.startsWith("Arrow")) {
-
-    e.preventDefault();
+  if (key.startsWith("arrow")) {
+    event.preventDefault();
 
     if (selected < 0) {
-
       selected = 40;
 
     } else {
+      let r = ROW[selected];
+      let c = COL[selected];
 
-      let r = R[selected];
-      let c = C[selected];
-
-      if (e.key === "ArrowUp") {
+      if (key === "arrowup") {
         r = Math.max(0, r - 1);
       }
 
-      if (e.key === "ArrowDown") {
+      if (key === "arrowdown") {
         r = Math.min(8, r + 1);
       }
 
-      if (e.key === "ArrowLeft") {
+      if (key === "arrowleft") {
         c = Math.max(0, c - 1);
       }
 
-      if (e.key === "ArrowRight") {
+      if (key === "arrowright") {
         c = Math.min(8, c + 1);
       }
 
       selected = r * 9 + c;
-
     }
 
     drawBoard();
-
   }
-
 });
-
-/* INVITE LINK */
-
-const room = new URLSearchParams(
-  location.search
-).get("room");
-
-if (room) {
-
-  $("joinCode").value = room;
-
-  $("homeTitle").textContent =
-    "Join the Sudoku race";
-
-  $("homeIntro").textContent =
-    "Enter your name, then join the host’s room. " +
-    "The host will start the same puzzle for everyone.";
-
-  $("soloCard").hidden = true;
-  $("hostBtn").hidden = true;
-  $("hostLevelWrap").hidden = true;
-
-  $("joinBtn").textContent =
-    "Join this game";
-
-  $("homeMessage").textContent =
-    "Type your name, then click Join this game.";
-
-}
 
 })();
 </script>
