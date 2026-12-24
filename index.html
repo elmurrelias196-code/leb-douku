@@ -8,9 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   font-family: system-ui, sans-serif;
@@ -23,7 +21,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 18px;
+  padding: 16px;
   background:
     radial-gradient(ellipse at top left, #dfe7ff, transparent 45%),
     radial-gradient(ellipse at bottom right, #f7e3f0, transparent 40%),
@@ -47,28 +45,21 @@ main {
   background: white;
   border: 1px solid var(--line);
   border-radius: 24px;
-  padding: clamp(18px, 4vw, 32px);
+  padding: clamp(16px, 4vw, 32px);
   box-shadow: 0 15px 40px #17213b12;
 }
 
-h1, h2, p {
-  margin-top: 0;
-}
+h1, h2, p { margin-top: 0; }
 
 .title {
   font-size: clamp(38px, 8vw, 68px);
   line-height: 1;
   letter-spacing: -.055em;
-  margin-bottom: 16px;
 }
 
-p {
-  line-height: 1.55;
-}
+p { line-height: 1.55; }
 
-.muted {
-  color: var(--muted);
-}
+.muted { color: var(--muted); }
 
 .pill {
   display: inline-block;
@@ -80,7 +71,7 @@ p {
   font-size: 13px;
 }
 
-button, input, select {
+button, input, select, textarea {
   font: inherit;
 }
 
@@ -90,7 +81,7 @@ button {
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: .45;
   cursor: default;
 }
 
@@ -102,20 +93,16 @@ label {
   font-size: 14px;
 }
 
-input, select {
+input, select, textarea {
   width: 100%;
-  height: 48px;
-  padding: 0 12px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fafbff;
   color: #17213b;
 }
 
-input:focus, select:focus {
-  outline: 3px solid #315de833;
-  border-color: var(--blue);
-}
+input, select { min-height: 48px; }
 
 .btn {
   border: 0;
@@ -127,21 +114,24 @@ input:focus, select:focus {
   font-weight: 750;
 }
 
-.btn.secondary {
+.secondary {
   background: #e4eaff;
   color: #2447bb;
 }
 
-.btn.ghost {
+.ghost {
   background: white;
   border: 1px solid var(--line);
   color: #17213b;
 }
 
-.home-grid {
+.home-grid, .gamegrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+.home-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 22px;
 }
 
@@ -154,9 +144,7 @@ input:focus, select:focus {
   border-radius: 18px;
 }
 
-.mode h2, .mode p {
-  margin: 0;
-}
+.mode h2, .mode p { margin: 0; }
 
 #joinCode, #roomCode {
   text-transform: uppercase;
@@ -166,7 +154,6 @@ input:focus, select:focus {
 
 #roomCode {
   max-width: 250px;
-  height: 65px;
   font-size: 32px;
   color: #2447bb;
   text-align: center;
@@ -184,8 +171,7 @@ input:focus, select:focus {
 .message {
   color: var(--blue);
   font-weight: 700;
-  min-height: 24px;
-  margin: 12px 0 0;
+  margin: 12px 0;
 }
 
 .actions {
@@ -200,9 +186,7 @@ input:focus, select:focus {
   overflow-wrap: anywhere;
 }
 
-#playerList {
-  line-height: 1.8;
-}
+#playerList { line-height: 1.8; }
 
 .game-header {
   display: flex;
@@ -212,9 +196,7 @@ input:focus, select:focus {
   margin-bottom: 16px;
 }
 
-.game-header h1 {
-  margin: 8px 0 0;
-}
+.game-header h1 { margin: 8px 0 0; }
 
 .stats {
   display: grid;
@@ -238,14 +220,10 @@ input:focus, select:focus {
   text-transform: uppercase;
 }
 
-.stat b {
-  font-size: clamp(16px, 4vw, 22px);
-}
+.stat b { font-size: clamp(16px, 4vw, 22px); }
 
 .gamegrid {
-  display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(220px, .7fr);
-  gap: 20px;
   align-items: start;
 }
 
@@ -275,13 +253,8 @@ input:focus, select:focus {
   font-weight: 650;
 }
 
-.cell.box-right {
-  border-right: 2px solid #73809e;
-}
-
-.cell.box-bottom {
-  border-bottom: 2px solid #73809e;
-}
+.cell.box-right { border-right: 2px solid #73809e; }
+.cell.box-bottom { border-bottom: 2px solid #73809e; }
 
 .cell.given {
   background: #f0f3fa;
@@ -289,9 +262,7 @@ input:focus, select:focus {
   font-weight: 850;
 }
 
-.cell.related {
-  background: #f0f4ff;
-}
+.cell.related { background: #f0f4ff; }
 
 .cell.selected {
   background: #d7e1ff;
@@ -372,33 +343,31 @@ input:focus, select:focus {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: #10172db8;
+  background: #10172de8;
 }
 
 .dialog {
-  width: min(400px, 100%);
+  width: min(420px, 100%);
   background: white;
   border-radius: 22px;
   padding: 28px;
   text-align: center;
 }
 
-[hidden] {
-  display: none !important;
+#pauseReasonText {
+  overflow-wrap: anywhere;
 }
 
+[hidden] { display: none !important; }
+
 @media (max-width: 760px) {
-  body {
-    padding: 10px;
-  }
+  body { padding: 10px; }
 
   .home-grid, .gamegrid {
     grid-template-columns: 1fr;
   }
 
-  .card {
-    padding: 15px;
-  }
+  .card { padding: 15px; }
 
   .tools {
     grid-template-columns: repeat(4, 1fr);
@@ -410,9 +379,7 @@ input:focus, select:focus {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .stat {
-    padding: 7px;
-  }
+  .stat { padding: 7px; }
 }
 </style>
 </head>
@@ -439,20 +406,13 @@ input:focus, select:focus {
 
   <label style="max-width:360px">
     Your name
-    <input
-      id="playerName"
-      maxlength="20"
-      placeholder="Enter your name"
-      autocomplete="name"
-    >
+    <input id="playerName" maxlength="20"
+           placeholder="Enter your name">
   </label>
 
   <div class="home-grid">
 
-    <!-- SOLO -->
-
     <article class="mode">
-
       <span class="pill">Single player</span>
 
       <h2>Play alone</h2>
@@ -470,13 +430,9 @@ input:focus, select:focus {
       <button class="btn" id="soloBtn">
         Start solo game
       </button>
-
     </article>
 
-    <!-- MULTIPLAYER -->
-
     <article class="mode">
-
       <span class="pill">Multiplayer</span>
 
       <h2>Play with friends</h2>
@@ -501,25 +457,20 @@ input:focus, select:focus {
 
       <label>
         Room code
-        <input
-          id="joinCode"
-          maxlength="4"
-          placeholder="A7K2"
-          autocomplete="off"
-          autocapitalize="characters"
-        >
+        <input id="joinCode" maxlength="4"
+               placeholder="A7K2"
+               autocomplete="off"
+               autocapitalize="characters">
       </label>
 
       <button class="btn secondary" id="joinBtn">
         Join game
       </button>
-
     </article>
 
   </div>
 
   <p class="message" id="homeMessage" role="status"></p>
-
 </section>
 
 <!-- WAITING ROOM -->
@@ -527,17 +478,10 @@ input:focus, select:focus {
 <section id="lobby" class="card" hidden>
 
   <span class="pill">Multiplayer lobby</span>
-
-  <h1 style="margin-top:12px">
-    Waiting room
-  </h1>
+  <h1 style="margin-top:12px">Waiting room</h1>
 
   <p class="room-ready" id="readyMessage" hidden>
     🟢 Room ready — invite your friends
-  </p>
-
-  <p class="muted">
-    Share the game link and room code with your friends.
   </p>
 
   <label>
@@ -546,23 +490,17 @@ input:focus, select:focus {
   </label>
 
   <p style="margin-top:14px">
-    <b>Game link</b>
-    <br>
+    <b>Game link</b><br>
     <a id="gameLink" href="#"></a>
   </p>
 
-  <!-- ONE BUTTON COPIES BOTH THE LINK AND CODE -->
-
   <div class="actions">
-
     <button class="btn secondary" id="copyInvite">
       📋 Copy code and invite
     </button>
-
   </div>
 
   <h2>Players</h2>
-
   <ul id="playerList"></ul>
 
   <label id="lobbySettings" hidden>
@@ -576,7 +514,6 @@ input:focus, select:focus {
   </label>
 
   <div class="actions">
-
     <button class="btn" id="startRace" hidden>
       Start race
     </button>
@@ -584,11 +521,9 @@ input:focus, select:focus {
     <button class="btn ghost" id="leaveLobby">
       Leave room
     </button>
-
   </div>
 
   <p class="message" id="lobbyMessage" role="status"></p>
-
 </section>
 
 <!-- SUDOKU GAME -->
@@ -596,23 +531,17 @@ input:focus, select:focus {
 <section id="game" class="card" hidden>
 
   <div class="game-header">
-
     <div>
-      <span class="pill" id="gameMode">
-        Single player
-      </span>
-
+      <span class="pill" id="gameMode">Single player</span>
       <h1>Sudoku</h1>
     </div>
 
     <button class="btn ghost" id="menuBtn">
       Menu
     </button>
-
   </div>
 
   <div class="stats">
-
     <div class="stat">
       <small>Level</small>
       <b id="levelStat">Medium</b>
@@ -632,49 +561,29 @@ input:focus, select:focus {
       <small>Hints</small>
       <b id="hintStat">0</b>
     </div>
-
   </div>
 
   <p class="message" id="raceStatus" role="status"></p>
 
   <div class="gamegrid">
-
     <div>
-
       <div id="board" aria-label="Sudoku board"></div>
-
-      <p id="status" role="status">
-        Select an empty cell.
-      </p>
-
+      <p id="status" role="status">Select an empty cell.</p>
     </div>
 
     <aside class="side">
 
       <div class="tools">
-
-        <button class="tool" id="undoBtn">
-          Undo
-        </button>
-
-        <button class="tool" id="eraseBtn">
-          Erase
-        </button>
-
-        <button class="tool" id="notesBtn">
-          Notes off
-        </button>
-
-        <button class="tool" id="hintBtn">
-          Hint
-        </button>
-
+        <button class="tool" id="undoBtn">Undo</button>
+        <button class="tool" id="eraseBtn">Erase</button>
+        <button class="tool" id="notesBtn">Notes off</button>
+        <button class="tool" id="hintBtn">Hint</button>
       </div>
 
       <div id="pad"></div>
 
       <button class="btn secondary" id="pauseBtn">
-        Pause
+        ⏸ Pause game
       </button>
 
       <button class="btn ghost" id="newBtn">
@@ -682,55 +591,72 @@ input:focus, select:focus {
       </button>
 
       <p class="muted">
-        Keyboard controls: 1–9 to enter numbers,
-        arrows to move, N for notes, U to undo,
-        P to pause.
+        In multiplayer, pausing stops the game for everyone.
+        Only the person who paused can resume.
       </p>
 
     </aside>
-
   </div>
-
 </section>
 
 </main>
 
-<!-- PAUSE SCREEN -->
+<!-- SHARED PAUSE SCREEN -->
 
 <div class="veil" id="pauseScreen" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <span class="pill">Paused</span>
 
-  <div class="dialog">
+    <h2 style="margin-top:14px">⏸ Game paused</h2>
 
-    <h2>Paused</h2>
+    <p id="pauseReasonText"></p>
 
     <button class="btn" id="resumeBtn">
-      Resume
+      Resume game
     </button>
 
+    <p class="muted" id="waitResume" hidden>
+      Waiting for the person who paused to resume.
+    </p>
   </div>
+</div>
 
+<!-- PAUSE REASON SCREEN -->
+
+<div class="veil" id="reasonScreen" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>Why are you pausing?</h2>
+
+    <label>
+      Your reason
+      <textarea id="reasonInput" maxlength="150"
+                rows="3"
+                placeholder="Example: I need to answer a call."></textarea>
+    </label>
+
+    <p class="message" id="reasonError"></p>
+
+    <div class="actions" style="justify-content:center">
+      <button class="btn" id="confirmPause">
+        Pause for everyone
+      </button>
+
+      <button class="btn ghost" id="cancelPause">
+        Cancel
+      </button>
+    </div>
+  </div>
 </div>
 
 <!-- WIN SCREEN -->
 
 <div class="veil" id="winScreen" hidden>
-
   <div class="dialog">
-
-    <span class="pill">
-      Puzzle complete
-    </span>
-
+    <span class="pill">Puzzle complete</span>
     <h2>🎉 Well done!</h2>
-
     <p id="winText"></p>
-
-    <button class="btn" id="againBtn">
-      Menu
-    </button>
-
+    <button class="btn" id="againBtn">Menu</button>
   </div>
-
 </div>
 
 <script>
@@ -740,22 +666,10 @@ input:focus, select:focus {
 const $ = id => document.getElementById(id);
 
 const LEVELS = {
-  easy: {
-    label: "Easy",
-    clues: 40
-  },
-  medium: {
-    label: "Medium",
-    clues: 32
-  },
-  hard: {
-    label: "Hard",
-    clues: 28
-  },
-  expert: {
-    label: "Extra hard",
-    clues: 25
-  }
+  easy: { label: "Easy", clues: 40 },
+  medium: { label: "Medium", clues: 32 },
+  hard: { label: "Hard", clues: 28 },
+  expert: { label: "Extra hard", clues: 25 }
 };
 
 const ROW = [];
@@ -766,10 +680,8 @@ const PEERS = [];
 for (let i = 0; i < 81; i++) {
   ROW[i] = Math.floor(i / 9);
   COL[i] = i % 9;
-
-  BOX[i] =
-    Math.floor(ROW[i] / 3) * 3 +
-    Math.floor(COL[i] / 3);
+  BOX[i] = Math.floor(ROW[i] / 3) * 3 +
+           Math.floor(COL[i] / 3);
 }
 
 for (let i = 0; i < 81; i++) {
@@ -778,210 +690,12 @@ for (let i = 0; i < 81; i++) {
   for (let j = 0; j < 81; j++) {
     if (
       i !== j &&
-      (
-        ROW[i] === ROW[j] ||
-        COL[i] === COL[j] ||
-        BOX[i] === BOX[j]
-      )
+      (ROW[i] === ROW[j] ||
+       COL[i] === COL[j] ||
+       BOX[i] === BOX[j])
     ) {
       PEERS[i].push(j);
     }
-  }
-}
-
-/* SUDOKU GENERATOR */
-
-let random = Math.random;
-
-function shuffle(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-
-    [array[i], array[j]] =
-      [array[j], array[i]];
-  }
-
-  return array;
-}
-
-function seeded(seed) {
-  let x = seed >>> 0;
-
-  return () => {
-    x = (x + 0x6D2B79F5) | 0;
-
-    let t = Math.imul(
-      x ^ (x >>> 15),
-      1 | x
-    );
-
-    t ^= t + Math.imul(
-      t ^ (t >>> 7),
-      61 | t
-    );
-
-    return (
-      (t ^ (t >>> 14)) >>> 0
-    ) / 4294967296;
-  };
-}
-
-function popcount(n) {
-  let count = 0;
-
-  while (n) {
-    n &= n - 1;
-    count++;
-  }
-
-  return count;
-}
-
-function solve(grid, limit = 1, randomize = false) {
-  const g = grid.slice();
-
-  const rows = Array(9).fill(0);
-  const cols = Array(9).fill(0);
-  const boxes = Array(9).fill(0);
-
-  for (let i = 0; i < 81; i++) {
-    if (g[i]) {
-      const bit = 1 << g[i];
-
-      rows[ROW[i]] |= bit;
-      cols[COL[i]] |= bit;
-      boxes[BOX[i]] |= bit;
-    }
-  }
-
-  let count = 0;
-  let first = null;
-
-  function search() {
-    let best = -1;
-    let mask = 0;
-    let minimum = 10;
-
-    for (let i = 0; i < 81; i++) {
-      if (g[i]) continue;
-
-      const available =
-        ~(
-          rows[ROW[i]] |
-          cols[COL[i]] |
-          boxes[BOX[i]]
-        ) & 0x3fe;
-
-      const amount = popcount(available);
-
-      if (amount < minimum) {
-        minimum = amount;
-        best = i;
-        mask = available;
-
-        if (amount <= 1) break;
-      }
-    }
-
-    if (best === -1) {
-      count++;
-
-      if (!first) {
-        first = g.slice();
-      }
-
-      return count >= limit;
-    }
-
-    if (minimum === 0) return false;
-
-    const digits = [];
-
-    for (let d = 1; d <= 9; d++) {
-      if (mask & (1 << d)) {
-        digits.push(d);
-      }
-    }
-
-    if (randomize) {
-      shuffle(digits);
-    }
-
-    for (const d of digits) {
-      const bit = 1 << d;
-
-      g[best] = d;
-
-      rows[ROW[best]] |= bit;
-      cols[COL[best]] |= bit;
-      boxes[BOX[best]] |= bit;
-
-      if (search()) return true;
-
-      g[best] = 0;
-
-      rows[ROW[best]] &= ~bit;
-      cols[COL[best]] &= ~bit;
-      boxes[BOX[best]] &= ~bit;
-    }
-
-    return false;
-  }
-
-  search();
-
-  return {
-    count,
-    first
-  };
-}
-
-function generate(level, seed = null) {
-  const oldRandom = random;
-
-  if (seed !== null) {
-    random = seeded(seed);
-  }
-
-  try {
-    const solution = solve(
-      Array(81).fill(0),
-      1,
-      true
-    ).first;
-
-    const puzzle = solution.slice();
-
-    let clues = 81;
-
-    const positions = shuffle(
-      Array.from(
-        { length: 81 },
-        (_, i) => i
-      )
-    );
-
-    for (const i of positions) {
-      if (clues <= LEVELS[level].clues) break;
-
-      const old = puzzle[i];
-
-      puzzle[i] = 0;
-
-      if (solve(puzzle, 2).count === 1) {
-        clues--;
-      } else {
-        puzzle[i] = old;
-      }
-    }
-
-    return {
-      puzzle,
-      solution
-    };
-
-  } finally {
-    random = oldRandom;
   }
 }
 
@@ -998,7 +712,6 @@ let notes = [];
 let moves = [];
 
 let selected = -1;
-
 let mistakes = 0;
 let hints = 0;
 let seconds = 0;
@@ -1024,9 +737,15 @@ let players = new Map();
 
 let raceStarted = false;
 let winner = "";
+let sessionId = 0;
 
-let attempt = 0;
-let activeSession = 0;
+/* SHARED PAUSE STATE */
+
+let pauseOwner = "";
+let pauseReason = "";
+let pauseOwnerName = "";
+
+/* SCREEN CONTROL */
 
 function show(name) {
   screen = name;
@@ -1041,16 +760,13 @@ function gameUrl() {
 }
 
 function validName() {
-  myName = $("playerName")
-    .value
+  myName = $("playerName").value
     .trim()
     .replace(/\s+/g, " ")
     .slice(0, 20);
 
   if (!myName) {
-    $("homeMessage").textContent =
-      "Enter your name first.";
-
+    $("homeMessage").textContent = "Enter your name first.";
     return false;
   }
 
@@ -1058,12 +774,12 @@ function validName() {
 }
 
 function resetConnections() {
-  activeSession++;
+  sessionId++;
 
-  if (peer) {
-    peer.destroy();
-    peer = null;
-  }
+  const oldPeer = peer;
+  peer = null;
+
+  if (oldPeer) oldPeer.destroy();
 
   connections.clear();
   players.clear();
@@ -1071,43 +787,197 @@ function resetConnections() {
   hostConnection = null;
   roomCode = "";
   myId = "";
-
   isHost = false;
   raceStarted = false;
   winner = "";
+
+  pauseOwner = "";
+  pauseReason = "";
+  pauseOwnerName = "";
 }
 
 function goHome() {
   clearInterval(timer);
-
   resetConnections();
-
-  $("pauseScreen").hidden = true;
-  $("winScreen").hidden = true;
-  $("homeMessage").textContent = "";
 
   paused = false;
   finished = false;
 
+  $("pauseScreen").hidden = true;
+  $("reasonScreen").hidden = true;
+  $("winScreen").hidden = true;
+  $("homeMessage").textContent = "";
+
   show("home");
 }
 
-/* FOUR CHARACTER ROOM CODE */
+/* SUDOKU GENERATOR */
+
+let random = Math.random;
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+
+  return array;
+}
+
+function seeded(seed) {
+  let x = seed >>> 0;
+
+  return () => {
+    x = (x + 0x6D2B79F5) | 0;
+    let t = Math.imul(x ^ (x >>> 15), 1 | x);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function popcount(n) {
+  let count = 0;
+
+  while (n) {
+    n &= n - 1;
+    count++;
+  }
+
+  return count;
+}
+
+function solve(grid, limit = 1, randomize = false) {
+  const g = grid.slice();
+  const rows = Array(9).fill(0);
+  const cols = Array(9).fill(0);
+  const boxes = Array(9).fill(0);
+
+  for (let i = 0; i < 81; i++) {
+    if (g[i]) {
+      const bit = 1 << g[i];
+      rows[ROW[i]] |= bit;
+      cols[COL[i]] |= bit;
+      boxes[BOX[i]] |= bit;
+    }
+  }
+
+  let count = 0;
+  let first = null;
+
+  function search() {
+    let best = -1;
+    let mask = 0;
+    let minimum = 10;
+
+    for (let i = 0; i < 81; i++) {
+      if (g[i]) continue;
+
+      const available = ~(
+        rows[ROW[i]] |
+        cols[COL[i]] |
+        boxes[BOX[i]]
+      ) & 0x3fe;
+
+      const amount = popcount(available);
+
+      if (amount < minimum) {
+        minimum = amount;
+        best = i;
+        mask = available;
+
+        if (amount <= 1) break;
+      }
+    }
+
+    if (best === -1) {
+      count++;
+
+      if (!first) first = g.slice();
+
+      return count >= limit;
+    }
+
+    if (minimum === 0) return false;
+
+    const digits = [];
+
+    for (let d = 1; d <= 9; d++) {
+      if (mask & (1 << d)) digits.push(d);
+    }
+
+    if (randomize) shuffle(digits);
+
+    for (const d of digits) {
+      const bit = 1 << d;
+
+      g[best] = d;
+      rows[ROW[best]] |= bit;
+      cols[COL[best]] |= bit;
+      boxes[BOX[best]] |= bit;
+
+      if (search()) return true;
+
+      g[best] = 0;
+      rows[ROW[best]] &= ~bit;
+      cols[COL[best]] &= ~bit;
+      boxes[BOX[best]] &= ~bit;
+    }
+
+    return false;
+  }
+
+  search();
+
+  return { count, first };
+}
+
+function generate(difficulty, seed = null) {
+  const oldRandom = random;
+
+  if (seed !== null) random = seeded(seed);
+
+  try {
+    const solved = solve(Array(81).fill(0), 1, true).first;
+    const grid = solved.slice();
+
+    let clues = 81;
+
+    const positions = shuffle(
+      Array.from({ length: 81 }, (_, i) => i)
+    );
+
+    for (const i of positions) {
+      if (clues <= LEVELS[difficulty].clues) break;
+
+      const old = grid[i];
+      grid[i] = 0;
+
+      if (solve(grid, 2).count === 1) {
+        clues--;
+      } else {
+        grid[i] = old;
+      }
+    }
+
+    return { puzzle: grid, solution: solved };
+
+  } finally {
+    random = oldRandom;
+  }
+}
+
+/* ROOM CODE */
 
 function makeRoomCode() {
-  const letters =
-    "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
+  const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = new Uint32Array(4);
 
   crypto.getRandomValues(bytes);
 
   let code = "";
 
-  for (let i = 0; i < 4; i++) {
-    code += letters[
-      bytes[i] % letters.length
-    ];
+  for (const value of bytes) {
+    code += characters[value % characters.length];
   }
 
   return code;
@@ -1115,31 +985,27 @@ function makeRoomCode() {
 
 function sendAll(data) {
   for (const connection of connections.values()) {
-    if (connection.open) {
-      connection.send(data);
-    }
+    if (connection.open) connection.send(data);
   }
 }
 
 function roster() {
-  return Array.from(
-    players.entries()
-  ).map(([id, player]) => ({
-    id,
-    name: player.name
-  }));
+  return Array.from(players.entries()).map(
+    ([id, player]) => ({
+      id,
+      name: player.name
+    })
+  );
 }
 
-function renderPlayers(list = roster()) {
+function renderPlayers() {
   const ul = $("playerList");
-
   ul.textContent = "";
 
-  for (const player of list) {
+  for (const player of roster()) {
     const li = document.createElement("li");
 
-    li.textContent =
-      player.name +
+    li.textContent = player.name +
       (player.id === roomCode ? " (host)" : "");
 
     ul.appendChild(li);
@@ -1150,7 +1016,6 @@ function openLobby() {
   show("lobby");
 
   $("roomCode").value = roomCode;
-
   $("gameLink").href = gameUrl();
   $("gameLink").textContent = gameUrl();
 
@@ -1165,28 +1030,27 @@ function openLobby() {
   renderPlayers();
 }
 
+/* HOST GAME */
+
 function hostGame() {
   if (!validName()) return;
 
   resetConnections();
 
   isHost = true;
-  attempt = 0;
 
-  $("homeMessage").textContent =
-    "Creating room…";
+  const currentSession = sessionId;
+  let attempts = 0;
 
-  const session = activeSession;
+  $("homeMessage").textContent = "Creating room…";
 
   function createRoom() {
-    if (session !== activeSession) return;
+    if (currentSession !== sessionId) return;
 
-    if (++attempt > 12) {
-      $("homeMessage").textContent =
-        "Could not create a room. Please try again.";
-
+    if (++attempts > 12) {
       resetConnections();
-
+      $("homeMessage").textContent =
+        "Could not create a room. Try again.";
       return;
     }
 
@@ -1194,38 +1058,31 @@ function hostGame() {
 
     try {
       peer = new Peer(roomCode);
-
     } catch {
+      resetConnections();
       $("homeMessage").textContent =
         "Multiplayer could not load.";
-
-      resetConnections();
-
       return;
     }
 
     const currentPeer = peer;
 
     currentPeer.on("open", id => {
-      if (session !== activeSession) return;
+      if (currentSession !== sessionId) return;
 
       myId = id;
       roomCode = id;
 
-      players.set(myId, {
-        name: myName
-      });
+      players.set(myId, { name: myName });
 
-      $("lobbyLevel").value =
-        $("hostLevel").value;
-
+      $("lobbyLevel").value = $("hostLevel").value;
       $("homeMessage").textContent = "";
 
       openLobby();
     });
 
     currentPeer.on("connection", connection => {
-      if (session !== activeSession) {
+      if (currentSession !== sessionId) {
         connection.close();
         return;
       }
@@ -1234,26 +1091,21 @@ function hostGame() {
     });
 
     currentPeer.on("error", error => {
-      if (session !== activeSession) return;
+      if (currentSession !== sessionId) return;
 
-      if (
-        error.type === "unavailable-id" &&
-        !myId
-      ) {
+      if (error.type === "unavailable-id" && !myId) {
         currentPeer.destroy();
-
         createRoom();
-
         return;
       }
 
       if (!myId) {
+        resetConnections();
         $("homeMessage").textContent =
           "Could not create room. Try again.";
-
-        resetConnections();
-
       } else {
+        $("raceStatus").textContent =
+          "Room connection interrupted.";
         $("lobbyMessage").textContent =
           "Room connection interrupted.";
       }
@@ -1262,6 +1114,8 @@ function hostGame() {
 
   createRoom();
 }
+
+/* ACCEPT PLAYERS AND SHARED PAUSE REQUESTS */
 
 function acceptPlayer(connection) {
   connection.on("data", data => {
@@ -1273,21 +1127,14 @@ function acceptPlayer(connection) {
           type: "error",
           message: "The race has already started."
         });
-
         return;
       }
 
-      const name = String(
-        data.name || "Player"
-      )
+      const name = String(data.name || "Player")
         .trim()
         .slice(0, 20);
 
-      connections.set(
-        connection.peer,
-        connection
-      );
-
+      connections.set(connection.peer, connection);
       players.set(connection.peer, {
         name: name || "Player"
       });
@@ -1299,37 +1146,70 @@ function acceptPlayer(connection) {
       });
 
       renderPlayers();
+      return;
+    }
+
+    if (!players.has(connection.peer)) return;
+
+    /* A PLAYER REQUESTS PAUSE */
+
+    if (
+      data.type === "pause-request" &&
+      raceStarted &&
+      !paused &&
+      !finished
+    ) {
+      const reason = String(data.reason || "")
+        .trim()
+        .slice(0, 150);
+
+      if (!reason) return;
+
+      const name = players.get(connection.peer).name;
+
+      applyPause(connection.peer, name, reason);
+
+      broadcastPause();
+      return;
+    }
+
+    /* ONLY THE PAUSE OWNER CAN RESUME */
+
+    if (
+      data.type === "resume-request" &&
+      paused &&
+      pauseOwner === connection.peer
+    ) {
+      applyPause("", "", "");
+      broadcastPause();
+      return;
     }
 
     if (
       data.type === "finish" &&
-      raceStarted &&
-      players.has(connection.peer)
+      raceStarted
     ) {
-      if (!winner) {
-        winner = connection.peer;
-      }
+      if (!winner) winner = connection.peer;
 
-      const winnerName =
-        players.get(winner)?.name || "Player";
+      const name = players.get(winner)?.name || "Player";
 
-      sendAll({
-        type: "winner",
-        winner,
-        name: winnerName
-      });
+      sendAll({ type: "winner", winner, name });
 
       $("raceStatus").textContent =
-        winnerName + " won the race!";
+        name + " won the race!";
     }
   });
 
   connection.on("close", () => {
     connections.delete(connection.peer);
+    players.delete(connection.peer);
+
+    if (paused && pauseOwner === connection.peer) {
+      $("raceStatus").textContent =
+        "The player who paused left. Return to the menu to restart.";
+    }
 
     if (!raceStarted) {
-      players.delete(connection.peer);
-
       renderPlayers();
 
       sendAll({
@@ -1341,42 +1221,37 @@ function acceptPlayer(connection) {
   });
 }
 
+/* JOIN GAME */
+
 function joinGame() {
   if (!validName()) return;
 
-  const code = $("joinCode")
-    .value
+  const code = $("joinCode").value
     .trim()
     .toUpperCase();
 
   if (!/^[A-Z0-9]{4}$/.test(code)) {
     $("homeMessage").textContent =
       "Enter a four-character room code.";
-
     return;
   }
 
   resetConnections();
 
   roomCode = code;
+  const currentSession = sessionId;
 
-  const session = activeSession;
-
-  $("homeMessage").textContent =
-    "Joining room " + code + "…";
+  $("homeMessage").textContent = "Joining room " + code + "…";
 
   try {
     peer = new Peer();
-
   } catch {
-    $("homeMessage").textContent =
-      "Multiplayer could not load.";
-
+    $("homeMessage").textContent = "Multiplayer could not load.";
     return;
   }
 
   peer.on("open", id => {
-    if (session !== activeSession) return;
+    if (currentSession !== sessionId) return;
 
     myId = id;
 
@@ -1391,24 +1266,20 @@ function joinGame() {
       });
     });
 
-    hostConnection.on(
-      "data",
-      receiveMessage
-    );
+    hostConnection.on("data", receiveMessage);
 
     hostConnection.on("close", () => {
-      if (session !== activeSession) return;
+      if (currentSession !== sessionId) return;
 
       goHome();
-
-      $("homeMessage").textContent =
-        "The host left the room.";
+      $("homeMessage").textContent = "The host left the room.";
     });
 
     hostConnection.on("error", () => {
-      if (session !== activeSession) return;
+      if (currentSession !== sessionId) return;
 
       resetConnections();
+      show("home");
 
       $("homeMessage").textContent =
         "Could not join. Check the room code.";
@@ -1416,40 +1287,33 @@ function joinGame() {
   });
 
   peer.on("error", error => {
-    if (session !== activeSession) return;
+    if (currentSession !== sessionId) return;
 
     resetConnections();
+    show("home");
 
     $("homeMessage").textContent =
       error.type === "peer-unavailable"
-        ? "Room not found. Ask your friend for a new code."
+        ? "Room not found. Ask for a new code."
         : "Could not join the room. Try again.";
   });
 }
 
+/* RECEIVE MULTIPLAYER EVENTS */
+
 function receiveMessage(data) {
   if (!data || typeof data !== "object") return;
 
-  if (
-    data.type === "roster" &&
-    Array.isArray(data.players)
-  ) {
+  if (data.type === "roster" && Array.isArray(data.players)) {
     players = new Map(
-      data.players.map(p => [
-        p.id,
-        {
-          name: p.name
-        }
-      ])
+      data.players.map(p => [p.id, { name: p.name }])
     );
 
     roomCode = data.code;
-
     $("homeMessage").textContent = "";
 
     openLobby();
-
-    renderPlayers(data.players);
+    return;
   }
 
   if (
@@ -1458,12 +1322,18 @@ function receiveMessage(data) {
     Number.isInteger(data.seed)
   ) {
     raceStarted = true;
+    startGame(data.level, "multi", data.seed);
+    return;
+  }
 
-    startGame(
-      data.level,
-      "multi",
-      data.seed
+  if (data.type === "pause-state" && raceStarted) {
+    applyPause(
+      String(data.owner || ""),
+      String(data.name || ""),
+      String(data.reason || "")
     );
+
+    return;
   }
 
   if (data.type === "winner") {
@@ -1471,30 +1341,27 @@ function receiveMessage(data) {
 
     $("raceStatus").textContent =
       String(data.name) + " won the race!";
+
+    return;
   }
 
   if (data.type === "error") {
-    const message = String(
-      data.message || "Could not join."
-    );
+    const text = String(data.message || "Could not join.");
 
     resetConnections();
-
     show("home");
 
-    $("homeMessage").textContent = message;
+    $("homeMessage").textContent = text;
   }
 }
 
 function startRace() {
   if (!isHost || raceStarted) return;
 
-  const selectedLevel =
-    $("lobbyLevel").value;
+  const selectedLevel = $("lobbyLevel").value;
 
-  const seed = Math.floor(
-    Math.random() * 2000000000
-  ) + 1;
+  const seed =
+    Math.floor(Math.random() * 2000000000) + 1;
 
   raceStarted = true;
 
@@ -1504,18 +1371,20 @@ function startRace() {
     seed
   });
 
-  startGame(
-    selectedLevel,
-    "multi",
-    seed
-  );
+  startGame(selectedLevel, "multi", seed);
 }
 
 /* COPY CODE AND INVITE */
 
-async function copyText(text) {
+async function copyInvite() {
+  const invitation =
+    "Join my Nine by Nine Sudoku game!\n\n" +
+    "Game link: " + gameUrl() + "\n" +
+    "Room code: " + roomCode + "\n\n" +
+    "Open the link, enter the code and tap Join game.";
+
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(invitation);
 
     $("lobbyMessage").textContent =
       "✅ Game link and room code copied!";
@@ -1524,14 +1393,11 @@ async function copyText(text) {
     $("lobbyMessage").textContent =
       "Copy this invitation manually.";
 
-    const field =
-      document.createElement("textarea");
+    const field = document.createElement("textarea");
 
-    field.value = text;
+    field.value = invitation;
     field.readOnly = true;
-
-    field.style.width = "100%";
-    field.style.height = "140px";
+    field.rows = 7;
 
     $("lobbyMessage").appendChild(field);
 
@@ -1540,28 +1406,126 @@ async function copyText(text) {
   }
 }
 
-$("copyInvite").onclick = () => {
-  const invitation =
-    "Join my Nine by Nine Sudoku game!\n\n" +
-    "Game link: " + gameUrl() + "\n" +
-    "Room code: " + roomCode + "\n\n" +
-    "Open the link, enter the code and tap Join game.";
+/* SHARED PAUSE */
 
-  copyText(invitation);
-};
+function applyPause(owner, name, reason) {
+  pauseOwner = owner;
+  pauseOwnerName = name;
+  pauseReason = reason;
+  paused = Boolean(owner);
 
-/* SUDOKU GAME */
+  $("pauseScreen").hidden = !paused;
+  $("reasonScreen").hidden = true;
+
+  if (paused) {
+    $("pauseReasonText").textContent =
+      name + " paused the game. Reason: " + reason;
+
+    const canResume = mode === "solo" || pauseOwner === myId;
+
+    $("resumeBtn").hidden = !canResume;
+    $("waitResume").hidden = canResume;
+
+    $("raceStatus").textContent = mode === "multi"
+      ? "Game paused for everyone."
+      : "";
+
+  } else {
+    $("raceStatus").textContent = mode === "multi"
+      ? "Race resumed!"
+      : "";
+  }
+}
+
+function broadcastPause() {
+  if (!isHost) return;
+
+  sendAll({
+    type: "pause-state",
+    owner: pauseOwner,
+    name: pauseOwnerName,
+    reason: pauseReason
+  });
+}
+
+function requestPause() {
+  if (
+    screen !== "game" ||
+    finished ||
+    paused
+  ) return;
+
+  $("reasonInput").value = "";
+  $("reasonError").textContent = "";
+  $("reasonScreen").hidden = false;
+
+  $("reasonInput").focus();
+}
+
+function confirmPause() {
+  const reason = $("reasonInput").value.trim().slice(0, 150);
+
+  if (!reason) {
+    $("reasonError").textContent =
+      "Please write a reason first.";
+    return;
+  }
+
+  if (paused || finished || screen !== "game") {
+    $("reasonScreen").hidden = true;
+    return;
+  }
+
+  $("reasonScreen").hidden = true;
+
+  if (mode === "solo") {
+    applyPause("solo", myName || "You", reason);
+    return;
+  }
+
+  if (isHost) {
+    applyPause(myId, myName, reason);
+    broadcastPause();
+    return;
+  }
+
+  if (hostConnection && hostConnection.open) {
+    hostConnection.send({
+      type: "pause-request",
+      reason
+    });
+  } else {
+    $("raceStatus").textContent =
+      "Could not pause. Host connection unavailable.";
+  }
+}
+
+function resumeGame() {
+  if (!paused) return;
+
+  if (mode === "solo") {
+    applyPause("", "", "");
+    return;
+  }
+
+  if (pauseOwner !== myId) return;
+
+  if (isHost) {
+    applyPause("", "", "");
+    broadcastPause();
+    return;
+  }
+
+  if (hostConnection && hostConnection.open) {
+    hostConnection.send({ type: "resume-request" });
+  }
+}
+
+/* GAME FUNCTIONS */
 
 function formatTime(n) {
-  return (
-    String(
-      Math.floor(n / 60)
-    ).padStart(2, "0") +
-    ":" +
-    String(
-      n % 60
-    ).padStart(2, "0")
-  );
+  return String(Math.floor(n / 60)).padStart(2, "0") +
+    ":" + String(n % 60).padStart(2, "0");
 }
 
 function message(text) {
@@ -1569,44 +1533,28 @@ function message(text) {
 }
 
 function updateStats() {
-  $("timeStat").textContent =
-    formatTime(seconds);
-
-  $("mistakeStat").textContent =
-    mistakes;
-
-  $("hintStat").textContent =
-    hints;
-
-  $("levelStat").textContent =
-    LEVELS[level].label;
+  $("timeStat").textContent = formatTime(seconds);
+  $("mistakeStat").textContent = mistakes;
+  $("hintStat").textContent = hints;
+  $("levelStat").textContent = LEVELS[level].label;
 }
 
-function startGame(
-  difficulty,
-  gameMode,
-  seed = null
-) {
+function startGame(difficulty, gameMode, seed = null) {
   clearInterval(timer);
 
   level = difficulty;
   mode = gameMode;
 
-  const generated = generate(
-    level,
-    seed
-  );
+  const generated = generate(level, seed);
 
   puzzle = generated.puzzle;
   solution = generated.solution;
 
   values = puzzle.slice();
   notes = Array(81).fill(0);
-
   moves = [];
 
   selected = -1;
-
   mistakes = 0;
   hints = 0;
   seconds = 0;
@@ -1615,24 +1563,21 @@ function startGame(
   paused = false;
   finished = false;
 
+  pauseOwner = "";
+  pauseReason = "";
+  pauseOwnerName = "";
+
   $("pauseScreen").hidden = true;
+  $("reasonScreen").hidden = true;
   $("winScreen").hidden = true;
 
   $("gameMode").textContent =
-    mode === "multi"
-      ? "Multiplayer race"
-      : "Single player";
+    mode === "multi" ? "Multiplayer race" : "Single player";
 
   $("raceStatus").textContent =
-    mode === "multi"
-      ? "Race started!"
-      : "";
+    mode === "multi" ? "Race started!" : "";
 
-  $("newBtn").hidden =
-    mode === "multi";
-
-  $("pauseBtn").hidden =
-    mode === "multi";
+  $("newBtn").hidden = mode === "multi";
 
   show("game");
 
@@ -1643,85 +1588,53 @@ function startGame(
   message("Select an empty cell.");
 
   timer = setInterval(() => {
-    if (
-      screen === "game" &&
-      !paused &&
-      !finished
-    ) {
+    if (screen === "game" && !paused && !finished) {
       seconds++;
-
       updateStats();
     }
   }, 1000);
 }
 
+/* DRAW BOARD */
+
 function drawBoard() {
   const board = $("board");
-
   board.textContent = "";
 
   for (let i = 0; i < 81; i++) {
-    const cell =
-      document.createElement("button");
+    const cell = document.createElement("button");
 
     cell.type = "button";
     cell.className = "cell";
 
-    if (
-      COL[i] === 2 ||
-      COL[i] === 5
-    ) {
+    if (COL[i] === 2 || COL[i] === 5)
       cell.classList.add("box-right");
-    }
 
-    if (
-      ROW[i] === 2 ||
-      ROW[i] === 5
-    ) {
+    if (ROW[i] === 2 || ROW[i] === 5)
       cell.classList.add("box-bottom");
-    }
 
-    if (puzzle[i]) {
+    if (puzzle[i])
       cell.classList.add("given");
-    }
 
-    if (
-      selected >= 0 &&
-      PEERS[selected].includes(i)
-    ) {
+    if (selected >= 0 && PEERS[selected].includes(i))
       cell.classList.add("related");
-    }
 
-    if (selected === i) {
+    if (selected === i)
       cell.classList.add("selected");
-    }
 
-    if (
-      values[i] &&
-      !puzzle[i] &&
-      values[i] !== solution[i]
-    ) {
+    if (values[i] && !puzzle[i] && values[i] !== solution[i])
       cell.classList.add("wrong");
-    }
 
     if (values[i]) {
       cell.textContent = values[i];
 
     } else if (notes[i]) {
-      const container =
-        document.createElement("span");
-
+      const container = document.createElement("span");
       container.className = "notes";
 
       for (let d = 1; d <= 9; d++) {
-        const item =
-          document.createElement("span");
-
-        item.textContent =
-          notes[i] & (1 << d)
-            ? d
-            : "";
-
+        const item = document.createElement("span");
+        item.textContent = notes[i] & (1 << d) ? d : "";
         container.appendChild(item);
       }
 
@@ -1739,7 +1652,6 @@ function drawBoard() {
       if (paused || finished) return;
 
       selected = i;
-
       drawBoard();
 
       message(
@@ -1751,29 +1663,27 @@ function drawBoard() {
     board.appendChild(cell);
   }
 
-  $("undoBtn").disabled =
-    !moves.length || finished;
+  $("undoBtn").disabled = !moves.length || finished;
 
   drawPad();
 }
 
 function drawPad() {
   const pad = $("pad");
-
   pad.textContent = "";
 
   for (let d = 1; d <= 9; d++) {
-    const button =
-      document.createElement("button");
+    const button = document.createElement("button");
 
     button.className = "key";
     button.textContent = d;
-
     button.onclick = () => putNumber(d);
 
     pad.appendChild(button);
   }
 }
+
+/* GAME TOOLS */
 
 function saveMove() {
   moves.push({
@@ -1781,9 +1691,7 @@ function saveMove() {
     notes: notes.slice()
   });
 
-  if (moves.length > 250) {
-    moves.shift();
-  }
+  if (moves.length > 250) moves.shift();
 }
 
 function putNumber(d) {
@@ -1799,14 +1707,8 @@ function putNumber(d) {
     return;
   }
 
-  if (
-    notesMode &&
-    values[selected]
-  ) {
-    message(
-      "Erase the number before adding notes."
-    );
-
+  if (notesMode && values[selected]) {
+    message("Erase the number before adding notes.");
     return;
   }
 
@@ -1815,22 +1717,18 @@ function putNumber(d) {
   if (notesMode) {
     notes[selected] ^= 1 << d;
 
+  } else if (values[selected] === d) {
+    values[selected] = 0;
+
   } else {
-    if (values[selected] === d) {
-      values[selected] = 0;
+    values[selected] = d;
+    notes[selected] = 0;
 
+    if (d !== solution[selected]) {
+      mistakes++;
+      message("Try another number.");
     } else {
-      values[selected] = d;
-      notes[selected] = 0;
-
-      if (d !== solution[selected]) {
-        mistakes++;
-
-        message("Try another number.");
-
-      } else {
-        message("Correct!");
-      }
+      message("Correct!");
     }
   }
 
@@ -1853,16 +1751,11 @@ function erase() {
   notes[selected] = 0;
 
   drawBoard();
-
   message("Cell erased.");
 }
 
 function undo() {
-  if (
-    paused ||
-    finished ||
-    !moves.length
-  ) return;
+  if (paused || finished || !moves.length) return;
 
   const previous = moves.pop();
 
@@ -1870,7 +1763,6 @@ function undo() {
   notes = previous.notes;
 
   drawBoard();
-
   message("Last move undone.");
 }
 
@@ -1890,8 +1782,7 @@ function giveHint() {
   if (i < 0) {
     i = values.findIndex(
       (v, index) =>
-        !puzzle[index] &&
-        v !== solution[index]
+        !puzzle[index] && v !== solution[index]
     );
   }
 
@@ -1903,18 +1794,14 @@ function giveHint() {
   notes[i] = 0;
 
   selected = i;
-
   hints++;
 
   updateStats();
   drawBoard();
 
   message(
-    "Hint placed in row " +
-    (ROW[i] + 1) +
-    ", column " +
-    (COL[i] + 1) +
-    "."
+    "Hint placed in row " + (ROW[i] + 1) +
+    ", column " + (COL[i] + 1) + "."
   );
 
   checkWin();
@@ -1922,72 +1809,40 @@ function giveHint() {
 
 function updateNotesButton() {
   $("notesBtn").textContent =
-    notesMode
-      ? "Notes on"
-      : "Notes off";
+    notesMode ? "Notes on" : "Notes off";
 
-  $("notesBtn").classList.toggle(
-    "active",
-    notesMode
-  );
+  $("notesBtn").classList.toggle("active", notesMode);
 }
 
 function toggleNotes() {
   if (paused || finished) return;
 
   notesMode = !notesMode;
-
   updateNotesButton();
 
-  message(
-    notesMode
-      ? "Notes mode on."
-      : "Notes mode off."
-  );
+  message(notesMode ? "Notes mode on." : "Notes mode off.");
 }
 
-function togglePause() {
-  if (
-    mode === "multi" ||
-    finished ||
-    screen !== "game"
-  ) return;
-
-  paused = !paused;
-
-  $("pauseScreen").hidden = !paused;
-}
+/* WIN */
 
 function checkWin() {
-  if (!values.every(
-    (v, i) => v === solution[i]
-  )) return;
+  if (!values.every((v, i) => v === solution[i])) return;
 
   finished = true;
-
   clearInterval(timer);
 
   if (mode === "multi") {
     if (isHost) {
-      if (!winner) {
-        winner = myId;
-      }
+      if (!winner) winner = myId;
 
       sendAll({
         type: "winner",
         winner,
-        name:
-          players.get(winner)?.name ||
-          myName
+        name: players.get(winner)?.name || myName
       });
 
-    } else if (
-      hostConnection &&
-      hostConnection.open
-    ) {
-      hostConnection.send({
-        type: "finish"
-      });
+    } else if (hostConnection && hostConnection.open) {
+      hostConnection.send({ type: "finish" });
     }
   }
 
@@ -2003,148 +1858,111 @@ function checkWin() {
 
 $("soloBtn").onclick = () => {
   resetConnections();
-
-  startGame(
-    $("soloLevel").value,
-    "solo"
-  );
+  startGame($("soloLevel").value, "solo");
 };
 
 $("hostBtn").onclick = hostGame;
-
 $("joinBtn").onclick = joinGame;
-
 $("startRace").onclick = startRace;
+$("copyInvite").onclick = copyInvite;
 
 $("leaveLobby").onclick = goHome;
-
 $("menuBtn").onclick = goHome;
-
 $("againBtn").onclick = goHome;
 
 $("undoBtn").onclick = undo;
-
 $("eraseBtn").onclick = erase;
-
 $("hintBtn").onclick = giveHint;
-
 $("notesBtn").onclick = toggleNotes;
 
-$("pauseBtn").onclick = togglePause;
+$("pauseBtn").onclick = requestPause;
+$("confirmPause").onclick = confirmPause;
+$("resumeBtn").onclick = resumeGame;
 
-$("resumeBtn").onclick = togglePause;
+$("cancelPause").onclick = () => {
+  $("reasonScreen").hidden = true;
+};
 
 $("newBtn").onclick = () => {
   if (mode !== "solo") return;
 
   if (confirm("Start a new puzzle?")) {
-    startGame(
-      level,
-      "solo"
-    );
+    startGame(level, "solo");
   }
 };
 
 /* ROOM CODE INPUT */
 
-$("joinCode").addEventListener(
-  "input",
-  event => {
-    event.target.value =
-      event.target.value
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, "")
-        .slice(0, 4);
-  }
-);
+$("joinCode").addEventListener("input", event => {
+  event.target.value = event.target.value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 4);
+});
 
 /* KEYBOARD CONTROLS */
 
-document.addEventListener(
-  "keydown",
-  event => {
-    if (
-      screen !== "game" ||
-      finished
-    ) return;
+document.addEventListener("keydown", event => {
+  if (screen !== "game" || finished) return;
 
-    const key =
-      event.key.toLowerCase();
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement ||
+    !$("reasonScreen").hidden
+  ) return;
 
-    if (key === "p") {
-      togglePause();
+  const key = event.key.toLowerCase();
 
-      return;
-    }
-
-    if (paused) return;
-
-    if (/^[1-9]$/.test(key)) {
-      putNumber(Number(key));
-
-      return;
-    }
-
-    if (
-      key === "backspace" ||
-      key === "delete" ||
-      key === "0"
-    ) {
-      event.preventDefault();
-
-      erase();
-
-      return;
-    }
-
-    if (key === "n") {
-      toggleNotes();
-
-      return;
-    }
-
-    if (key === "u") {
-      undo();
-
-      return;
-    }
-
-    if (key.startsWith("arrow")) {
-      event.preventDefault();
-
-      if (selected < 0) {
-        selected = 40;
-
-      } else {
-        let r = ROW[selected];
-        let c = COL[selected];
-
-        if (key === "arrowup") {
-          r = Math.max(0, r - 1);
-        }
-
-        if (key === "arrowdown") {
-          r = Math.min(8, r + 1);
-        }
-
-        if (key === "arrowleft") {
-          c = Math.max(0, c - 1);
-        }
-
-        if (key === "arrowright") {
-          c = Math.min(8, c + 1);
-        }
-
-        selected = r * 9 + c;
-      }
-
-      drawBoard();
-    }
+  if (key === "p") {
+    requestPause();
+    return;
   }
-);
+
+  if (paused) return;
+
+  if (/^[1-9]$/.test(key)) {
+    putNumber(Number(key));
+    return;
+  }
+
+  if (["backspace", "delete", "0"].includes(key)) {
+    event.preventDefault();
+    erase();
+    return;
+  }
+
+  if (key === "n") {
+    toggleNotes();
+    return;
+  }
+
+  if (key === "u") {
+    undo();
+    return;
+  }
+
+  if (key.startsWith("arrow")) {
+    event.preventDefault();
+
+    if (selected < 0) {
+      selected = 40;
+    } else {
+      let r = ROW[selected];
+      let c = COL[selected];
+
+      if (key === "arrowup") r = Math.max(0, r - 1);
+      if (key === "arrowdown") r = Math.min(8, r + 1);
+      if (key === "arrowleft") c = Math.max(0, c - 1);
+      if (key === "arrowright") c = Math.min(8, c + 1);
+
+      selected = r * 9 + c;
+    }
+
+    drawBoard();
+  }
+});
 
 })();
 </script>
-
 </body>
 </html>
