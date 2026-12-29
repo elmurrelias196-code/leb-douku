@@ -388,6 +388,16 @@ input, select { min-height: 48px; }
 
   .stat { padding: 7px; }
 }
+.cell.match { background: #dce7ff; color: #2447bb; }
+.cell.complete-digit { background: #e1e3e8; color: #697080; }
+.cell.selected { box-shadow: inset 0 0 0 2px var(--blue); }
+.key.active { background: var(--blue); color: white; }
+.key:disabled { background: #e1e3e8; color: #697080; opacity: 1; }
+#racePanel { text-align: left; }
+#racePanel .bubble { background: #e4eaff; border-radius: 14px; padding: 12px; }
+#chatMessages { max-height: 120px; overflow-y: auto; overflow-wrap: anywhere; }
+#chatForm { display: grid; gap: 8px; margin-bottom: 12px; }
+#winScreen .dialog { max-height: 90vh; overflow-y: auto; }
 </style>
 </head>
 
@@ -728,6 +738,19 @@ input, select { min-height: 48px; }
 
     <p id="winText"></p>
 
+    <div id="racePanel" hidden>
+      <p id="finishList"></p>
+      <div id="rematchBubble" class="bubble" hidden>
+        <p><b>ANOTHER GAME?</b></p>
+        <p id="rematchInfo"></p>
+        <div id="chatMessages" role="log" aria-live="polite"></div>
+        <form id="chatForm">
+          <label>Room chat <input id="chatInput" maxlength="200" autocomplete="off" required></label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <button class="btn" id="joinNewGame">JOIN NEW GAME</button>
+      </div>
+    </div>
     <button class="btn" id="againBtn">
       Menu
     </button>
@@ -811,6 +834,13 @@ const players = new Map();
 
 let raceStarted = false;
 let winner = "";
+let raceSeed = null;
+let raceLevel = "medium";
+const completed = new Set();
+const optedIn = new Set();
+let rematchStarted = false;
+let highlightDigit = 0;
+let roundNumber = 0;
 let sessionId = 0;
 
 /* SHARED PAUSE STATE */
@@ -874,6 +904,11 @@ function resetConnections() {
   isHost = false;
   raceStarted = false;
   winner = "";
+  raceSeed = null;
+  completed.clear();
+  optedIn.clear();
+  rematchStarted = false;
+  roundNumber = 0;
 
   pauseOwner = "";
   pauseOwnerName = "";
@@ -1229,41 +1264,28 @@ function acceptPlayer(connection) {
     if (!data || typeof data !== "object") return;
 
     if (data.type === "join") {
-      if (raceStarted) {
-        connection.send({
-          type: "error",
-          message: "The race has already started."
-        });
-        return;
-      }
-
-      const name = String(data.name || "Player")
-        .trim()
-        .slice(0, 20);
-
+      const name = String(data.name || "Player").trim().slice(0, 20) || "Player";
       connections.set(connection.peer, connection);
-
-      players.set(connection.peer, {
-        name: name || "Player"
-      });
-
-      sendAll({
-        type: "roster",
-        players: roster(),
-        code: roomCode
-      });
-
-      renderPlayers();
+      players.set(connection.peer, { name });
+      if (raceStarted) {
+        // A late arrival joins the current puzzle and can play immediately.
+        connection.send({ type: "start", level: raceLevel, seed: raceSeed });
+        connection.send({ type: "race-state", completed: [...completed], optedIn: [...optedIn], players: roster() });
+        connection.send({ type: "pause-state", owner: pauseOwner, name: pauseOwnerName, reason: pauseReason });
+        publishRaceState();
+      } else {
+        sendAll({ type: "roster", players: roster(), code: roomCode });
+        renderPlayers();
+      }
       return;
     }
-
     if (!players.has(connection.peer)) return;
 
     if (
       data.type === "pause-request" &&
       raceStarted &&
       !paused &&
-      !finished
+      !completed.has(connection.peer)
     ) {
       const reason = String(data.reason || "")
         .trim()
@@ -1289,18 +1311,17 @@ function acceptPlayer(connection) {
     }
 
     if (data.type === "finish" && raceStarted) {
-      if (!winner) winner = connection.peer;
-
-      const name = players.get(winner)?.name || "Player";
-
-      sendAll({
-        type: "winner",
-        winner,
-        name
-      });
-
-      $("raceStatus").textContent =
-        name + " won the race!";
+      markFinished(connection.peer);
+      return;
+    }
+    if (data.type === "chat" && completed.has(connection.peer) &&
+        [...players.keys()].every(id => completed.has(id))) {
+      const message = String(data.message || "").trim().slice(0, 200);
+      if (message) publishChat(players.get(connection.peer).name, message);
+      return;
+    }
+    if (data.type === "rematch" && raceStarted && completed.has(connection.peer)) {
+      joinRematch(connection.peer);
     }
   });
 
@@ -1318,6 +1339,12 @@ function acceptPlayer(connection) {
     }
 
     players.delete(connection.peer);
+    completed.delete(connection.peer);
+    optedIn.delete(connection.peer);
+    if (raceStarted) {
+      publishRaceState();
+      maybeStartRematch();
+    }
 
     if (!raceStarted) {
       renderPlayers();
@@ -1451,14 +1478,20 @@ function receiveMessage(data) {
     return;
   }
 
-  if (data.type === "winner") {
-    winner = data.winner;
-
-    $("raceStatus").textContent =
-      String(data.name) + " won the race!";
+  if (data.type === "chat") {
+    displayChat(String(data.name || "Player"), String(data.message || ""));
     return;
   }
-
+  if (data.type === "race-state") {
+    players.clear();
+    for (const p of data.players || []) players.set(p.id, { name: p.name });
+    completed.clear();
+    for (const id of data.completed || []) completed.add(id);
+    optedIn.clear();
+    for (const id of data.optedIn || []) optedIn.add(id);
+    renderRaceState();
+    return;
+  }
   if (data.type === "error") {
     const text = String(data.message || "Could not join.");
 
@@ -1471,22 +1504,82 @@ function receiveMessage(data) {
 /* START RACE */
 
 function startRace() {
-  if (!isHost || raceStarted) return;
-
-  const selectedLevel = $("lobbyLevel").value;
-  const seed = Math.floor(Math.random() * 2000000000) + 1;
-
+  if (!isHost) return;
+  raceLevel = $("lobbyLevel").value;
+  raceSeed = Math.floor(Math.random() * 2000000000) + 1;
   raceStarted = true;
-
-  sendAll({
-    type: "start",
-    level: selectedLevel,
-    seed
-  });
-
-  startGame(selectedLevel, "multi", seed);
+  completed.clear();
+  optedIn.clear();
+  winner = "";
+  roundNumber++;
+  sendAll({ type: "start", level: raceLevel, seed: raceSeed });
+  startGame(raceLevel, "multi", raceSeed);
+  publishRaceState();
 }
 
+function publishRaceState() {
+  if (!isHost) return;
+  sendAll({ type: "race-state", completed: [...completed], optedIn: [...optedIn], players: roster() });
+  renderRaceState();
+}
+
+function renderRaceState() {
+  if (mode !== "multi" || screen !== "game") return;
+  const names = [...completed].map(id => players.get(id)?.name || "Player");
+  $("raceStatus").textContent = names.length
+    ? names.map(name => name + " won!").join(" · ")
+    : "Race started!";
+  const allDone = players.size > 0 && [...players.keys()].every(id => completed.has(id));
+  $("finishList").textContent = names.length ? "Finished: " + names.join(", ") : "";
+  $("rematchBubble").hidden = !allDone || !finished;
+  $("rematchInfo").textContent = optedIn.size + " of " + players.size + " joined the next game.";
+  $("joinNewGame").disabled = optedIn.has(myId);
+  $("joinNewGame").textContent = optedIn.has(myId) ? "WAITING FOR PLAYERS" : "JOIN NEW GAME";
+}
+
+function displayChat(name, message) {
+  const line = document.createElement("p");
+  line.textContent = name + ": " + message;
+  $("chatMessages").appendChild(line);
+}
+
+function publishChat(name, message) {
+  displayChat(name, message);
+  sendAll({ type: "chat", name, message });
+}
+
+$("chatForm").onsubmit = event => {
+  event.preventDefault();
+  const message = $("chatInput").value.trim().slice(0, 200);
+  if (!message || !finished) return;
+  if (isHost) publishChat(myName, message);
+  else if (hostConnection?.open) hostConnection.send({ type: "chat", message });
+  $("chatInput").value = "";
+};
+
+function markFinished(id) {
+  if (!players.has(id) || completed.has(id)) return;
+  completed.add(id);
+  publishRaceState();
+}
+
+function joinRematch(id) {
+  if (!completed.has(id) || ![...players.keys()].every(p => completed.has(p))) return;
+  optedIn.add(id);
+  publishRaceState();
+  maybeStartRematch();
+}
+
+function maybeStartRematch() {
+  if (!isHost || !players.size || ![...players.keys()].every(id => optedIn.has(id))) return;
+  startRace();
+}
+
+$("joinNewGame").onclick = () => {
+  if (!finished || mode !== "multi") return;
+  if (isHost) joinRematch(myId);
+  else if (hostConnection?.open) hostConnection.send({ type: "rematch" });
+};
 /* COPY CODE AND INVITE */
 
 async function copyInvite() {
@@ -1669,6 +1762,7 @@ function startGame(difficulty, gameMode, seed = null) {
   moves = [];
 
   selected = -1;
+  highlightDigit = 0;
   mistakes = 0;
   hints = 0;
   seconds = 0;
@@ -1685,6 +1779,8 @@ function startGame(difficulty, gameMode, seed = null) {
   $("reasonScreen").hidden = true;
   $("winScreen").hidden = true;
 
+  $("chatMessages").textContent = "";
+  $("chatInput").value = "";
   $("gameMode").textContent =
     mode === "multi" ? "Multiplayer race" : "Single player";
 
@@ -1739,6 +1835,11 @@ function drawBoard() {
     if (values[i] && !puzzle[i] && values[i] !== solution[i])
       cell.classList.add("wrong");
 
+    if (highlightDigit && values[i] === highlightDigit)
+      cell.classList.add("match");
+    if (values[i] && digitComplete(values[i]))
+      cell.classList.add("complete-digit");
+
     if (values[i]) {
       cell.textContent = values[i];
 
@@ -1769,6 +1870,7 @@ function drawBoard() {
       if (paused || finished) return;
 
       selected = i;
+      highlightDigit = values[i] || 0;
       drawBoard();
 
       message(
@@ -1785,6 +1887,10 @@ function drawBoard() {
   drawPad();
 }
 
+function digitComplete(d) {
+  return values.filter((v, i) => v === d && solution[i] === d).length === 9;
+}
+
 function drawPad() {
   const pad = $("pad");
   pad.textContent = "";
@@ -1794,7 +1900,13 @@ function drawPad() {
 
     button.className = "key";
     button.textContent = d;
-    button.onclick = () => putNumber(d);
+    button.classList.toggle("active", highlightDigit === d);
+    button.disabled = false;
+    button.onclick = () => {
+      highlightDigit = d;
+      if (!digitComplete(d)) putNumber(d);
+      drawBoard();
+    };
 
     pad.appendChild(button);
   }
@@ -1824,6 +1936,7 @@ function putNumber(d) {
     return;
   }
 
+  highlightDigit = d;
   if (notesMode && values[selected]) {
     message("Erase the number before adding notes.");
     return;
@@ -1949,26 +2062,18 @@ function checkWin() {
   clearInterval(timer);
 
   if (mode === "multi") {
-    if (isHost) {
-      if (!winner) winner = myId;
-
-      sendAll({
-        type: "winner",
-        winner,
-        name: players.get(winner)?.name || myName
-      });
-
-    } else if (hostConnection && hostConnection.open) {
-      hostConnection.send({ type: "finish" });
-    }
+    if (isHost) markFinished(myId);
+    else if (hostConnection?.open) hostConnection.send({ type: "finish" });
   }
-
   $("winText").textContent =
     "Time: " + formatTime(seconds) +
     " · Mistakes: " + mistakes +
     " · Hints: " + hints;
 
+  $("racePanel").hidden = mode !== "multi";
+  $("againBtn").textContent = mode === "multi" ? "Leave room" : "Menu";
   $("winScreen").hidden = false;
+  if (mode === "multi") renderRaceState();
 }
 
 /* BUTTONS */
@@ -2047,7 +2152,9 @@ document.addEventListener("keydown", event => {
   if (paused) return;
 
   if (/^[1-9]$/.test(key)) {
+    highlightDigit = Number(key);
     putNumber(Number(key));
+    drawBoard();
     return;
   }
 
@@ -2098,3 +2205,4 @@ homeScreen();
 
 </body>
 </html>
+
